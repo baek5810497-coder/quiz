@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고사성어 산책</title>
+<meta name="claude:search" content="중학생을 위한 고사성어 학습 퀴즈 앱입니다. 초급·중급·고급 100개 고사성어를 5개씩 카드로 공부하고(한자, 음과 뜻, 의미, 유래), 확인 퀴즈·수준별 퀴즈·최종 테스트를 객관식으로 풉니다. 민트와 레몬색의 산뜻한 화면에 정답 시 별과 하트 효과, 효과음, 오답노트, 이름 입력 기능이 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 밝고 다정한 선생님의 말투, 학생이 혼자서도 따라가는 학습장
+   IDEA: 민트색 표지의 단어 카드 묶음, 한 장씩 넘기며 외우는 암기 카드
+   PICTURE: 큰 한자 카드(글자마다 음과 뜻이 바로 아래), 퀴즈에서는 보기 카드 자체가 그림
+   COLOUR and TYPE: 민트 #2bb99a 주색, 레몬 #ffe14d 보조, 코랄 #ff7a6b 포인트 / Jua 제목, Gowun Dodum 본문, Noto Serif KR 한자
+   LAYOUT: 가운데 한 열(최대 760px), 위쪽 민트 띠, 휴대폰에서도 그대로 한 열 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4fbf8,#0d221e);--card:light-dark(#ffffff,#15322c);--ink:light-dark(#173a33,#e6f5f0);--sub:light-dark(#4f6f68,#a9c9c0);
+--mint:#2bb99a;--mint2:light-dark(#d7f4ec,#1d4a40);--mintd:light-dark(#178a72,#6fe0c4);--lemon:#ffe14d;--lemon2:light-dark(#fff7c7,#3d3a1a);
+--coral:#ff7a6b;--coral2:light-dark(#ffe6e2,#4a2622);--line:light-dark(#d6ebe4,#2a4d45);--shadow:light-dark(0 6px 20px rgba(23,58,51,.08),0 6px 20px rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.top{background:var(--mint);color:#fff;padding:14px max(4vw,16px)}
+.top .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:Jua,sans-serif;font-size:clamp(19px,5vw,24px);margin-right:auto;background:none;border:0;color:#fff;padding:4px 0;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:30px;height:30px;border-radius:9px;background:var(--lemon);color:#173a33;font:900 18px/30px "Noto Serif KR",serif;text-align:center;font-style:normal}
+.chip{background:rgba(255,255,255,.2);border:0;border-radius:99px;padding:8px 14px;min-height:40px;color:#fff;font-size:15px}
+.chip:hover{background:rgba(255,255,255,.32)}
+main{max-width:760px;margin:auto;padding:24px max(4vw,16px) 60px}
+h1,h2,h3{font-family:Jua,sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
+.lead{color:var(--sub);margin:6px 0 20px}
+.hero{background:var(--mint);color:#fff;margin:-24px calc(-1*max(4vw,16px)) 24px;padding:8px max(4vw,16px) 34px;border-radius:0 0 32px 32px}
+.hero .lead{color:#eafff9}
+.hero b{color:var(--lemon);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lv{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);transition:transform .15s}
+.lv:hover{transform:translateY(-3px);border-color:var(--mint)}
+.lv svg{flex:none;width:54px;height:54px}
+.lv small{display:block;color:var(--sub);font-size:14px}
+.lv.final{grid-column:1/-1;background:var(--lemon);border-color:#f2c900;color:#173a33}
+.lv.final small{color:#5a5220}
+.lv.note{grid-column:1/-1;background:var(--coral2);border-color:transparent}
+.badge{display:inline-block;background:var(--coral);color:#fff;border-radius:99px;padding:0 10px;font-size:14px;margin-left:6px}
+.back{background:none;border:0;color:var(--mintd);padding:8px 0;min-height:44px;font-size:16px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:18px 0}
+.set{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:44px}
+.set:hover{border-color:var(--mint)}
+.set strong{font-family:Jua,sans-serif;font-weight:400;font-size:20px;display:flex;justify-content:space-between;gap:8px}
+.set span{display:block;color:var(--sub);font-size:14px;line-height:1.5}
+.set em{font-style:normal;font-family:"Gowun Dodum";font-size:13px;background:var(--mint2);color:var(--mintd);border-radius:99px;padding:2px 9px;align-self:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:16px;padding:12px 22px;min-height:48px;font-family:Jua,sans-serif;font-size:19px;background:var(--mint);color:#fff;box-shadow:0 4px 0 var(--mintd)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--mintd)}
+.btn.y{background:var(--lemon);color:#173a33;box-shadow:0 4px 0 #e0bf00}
+.btn.g{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:space-between;margin-top:18px}
+.card{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow);border:2px solid var(--line)}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:15px;margin-bottom:10px;gap:8px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--mint)}.dots i.ok{background:var(--mint)}.dots i.no{background:var(--coral)}
+.word{font-size:clamp(30px,7vw,40px);text-align:center;margin:6px 0 14px}
+.hz{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.hz div{display:flex;flex-direction:column;align-items:center;background:var(--lemon2);border-radius:16px;padding:10px 8px 8px;width:clamp(72px,18vw,98px)}
+.hz b{font:900 clamp(40px,10vw,58px)/1.1 "Noto Serif KR",serif;color:var(--ink)}
+.hz span{font-size:14px;color:var(--sub);white-space:nowrap;margin-top:4px}
+.box{border-radius:18px;padding:14px 18px;margin-top:12px}
+.box h3{font-size:18px;margin-bottom:4px}
+.box p{margin:0}
+.mean{background:var(--mint2)}.mean h3{color:var(--mintd)}
+.orig{background:var(--bg);border:2px dashed var(--line)}.orig h3{color:var(--coral)}
+.q{font-size:15px;color:var(--sub);margin:0 0 6px}
+.qm{font-size:clamp(20px,4.6vw,24px);line-height:1.45;background:var(--mint2);border-radius:18px;padding:18px 20px;margin:0 0 18px;font-weight:700}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ch button{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 10px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s}
+.ch button:not([disabled]):hover{border-color:var(--mint);transform:translateY(-2px)}
+.ch b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(20px,5vw,25px)}
+.ch small{font-family:"Noto Serif KR",serif;color:var(--sub);font-size:14px}
+.ch button[disabled]{cursor:default;opacity:.55}
+.ch button.right{border-color:var(--mint);background:var(--mint2);opacity:1}
+.ch button.wrong{border-color:var(--coral);background:var(--coral2);opacity:1}
+.fb{margin-top:16px;border-radius:18px;padding:14px 18px;display:none}
+.fb.show{display:block;animation:up .3s ease-out}
+.fb.ok{background:var(--mint2)}.fb.no{background:var(--coral2)}
+.fb strong{font-family:Jua,sans-serif;font-weight:400;font-size:21px;display:block}
+.fb p{margin:4px 0 0}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.score{text-align:center}
+.score .big{font:400 clamp(56px,14vw,84px)/1 Jua,sans-serif;color:var(--mintd);margin:10px 0}
+.score .big small{font-size:.45em;color:var(--sub)}
+.stamp{display:inline-block;border:4px solid var(--coral);color:var(--coral);border-radius:14px;padding:4px 14px;font-family:Jua,sans-serif;font-size:22px;transform:rotate(-6deg);margin:4px 0 8px}
+.list{display:grid;gap:10px;margin-top:16px;text-align:left}
+.item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.item .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.item .hd b{font-family:Jua,sans-serif;font-weight:400;font-size:22px}
+.item .hd i{font:600 17px "Noto Serif KR",serif;font-style:normal;color:var(--sub)}
+.item p{margin:4px 0 0}
+.item .o{color:var(--sub);font-size:15px}
+.mini{background:var(--mint2);color:var(--mintd);border:0;border-radius:99px;padding:6px 14px;min-height:36px;font-size:14px;margin-left:auto}
+.empty{text-align:center;padding:40px 10px;color:var(--sub)}
+.namecard{max-width:440px;margin:20px auto;text-align:center}
+.namecard input{width:100%;font-size:20px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);margin:18px 0 14px;text-align:center}
+.namecard input:focus{border-color:var(--mint);outline:none}
+.err{color:var(--coral);min-height:1.5em;margin:-6px 0 8px;font-size:15px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#fx svg{position:absolute;display:block}
+.p{animation:pop 1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}75%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
+.h{animation:rise 1.7s ease-out forwards}
+@keyframes rise{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-75vh) scale(1.15) rotate(var(--r));opacity:0}}
+.cf{animation:fall var(--t) linear forwards}
+@keyframes fall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.p,.h,.cf{animation:fade 1.2s forwards}@keyframes fade{0%{opacity:1}100%{opacity:0}}.lv,.ch button{transition:none}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.ch button{min-height:62px;flex-direction:row;gap:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <button class="brand" data-act="home"><i>成</i>고사성어 산책</button>
+  <button class="chip" id="who" data-act="rename" hidden></button>
+  <button class="chip" id="snd" data-act="sound" aria-pressed="true">소리 켬</button>
+</div></header>
+<main id="app"><p>불러오는 중…</p></main>
+<div id="fx" aria-hidden="true"></div>
+<script>
+{
+// 형식: 고사성어|한자|글자별 뜻과 음(/로 구분)|의미|유래
+const RAW={
+'초급':`
+일석이조|一石二鳥|하나 일/돌 석/두 이/새 조|돌 하나로 새 두 마리를 잡는다는 뜻으로, 한 가지 일로 두 가지 이익을 얻음.|돌 한 개를 던져 새 두 마리를 잡는다는 말에서 나왔으며, 비슷한 말로 '일거양득'이 있음.
+동문서답|東問西答|동녘 동/물을 문/서녘 서/대답 답|묻는 말에 전혀 엉뚱한 대답을 함.|동쪽을 물었는데 서쪽을 대답한다는 말에서 나옴.
+작심삼일|作心三日|지을 작/마음 심/석 삼/날 일|단단히 먹은 마음이 사흘을 가지 못함. 결심이 굳지 못함.|마음먹은 것이 사흘밖에 가지 않는다는 말에서 나옴.
+우왕좌왕|右往左往|오른쪽 우/갈 왕/왼 좌/갈 왕|이리저리 왔다 갔다 하며 어찌할 바를 모름.|오른쪽으로 갔다가 왼쪽으로 갔다가 한다는 말에서 나옴.
+이심전심|以心傳心|써 이/마음 심/전할 전/마음 심|말이나 글이 없어도 마음과 마음으로 서로 뜻이 통함.|석가모니가 연꽃을 들어 보이자 제자 가섭만이 그 뜻을 알고 미소 지었다는 이야기에서 나옴.
+자업자득|自業自得|스스로 자/업 업/스스로 자/얻을 득|자기가 저지른 일의 결과를 자기가 돌려받음.|자기가 지은 업(행위)의 결과는 스스로 받는다는 불교의 가르침에서 나옴.
+대기만성|大器晩成|큰 대/그릇 기/늦을 만/이룰 성|큰 그릇은 늦게 이루어진다는 뜻으로, 크게 될 사람은 늦게 성공함.|『노자』의 "큰 그릇은 늦게 이루어진다."라는 구절에서 나옴.
+유비무환|有備無患|있을 유/갖출 비/없을 무/근심 환|미리 준비가 되어 있으면 걱정할 것이 없음.|『서경』의 "준비가 있으면 근심이 없다."라는 말에서 나옴.
+십중팔구|十中八九|열 십/가운데 중/여덟 팔/아홉 구|열 가운데 여덟이나 아홉. 거의 대부분.|열 번 가운데 여덟아홉 번은 그렇다는 말에서 나옴.
+일거양득|一擧兩得|하나 일/들 거/두 양/얻을 득|한 가지 일로 두 가지 이익을 얻음.|호랑이 두 마리가 싸우다 하나는 죽고 하나는 다치기를 기다려, 한 번에 두 마리를 얻었다는 이야기에서 나옴.
+죽마고우|竹馬故友|대 죽/말 마/옛 고/벗 우|대나무 말을 타고 놀던 옛 친구. 어릴 때부터 함께 자란 친한 친구.|중국 진나라 환온이 어릴 때 함께 대나무 말을 타고 놀던 은호를 두고 한 말에서 나옴.
+금시초문|今始初聞|이제 금/비로소 시/처음 초/들을 문|바로 지금 처음 들음.|'이제 처음 듣는다'는 글자 그대로의 뜻에서 나옴.
+마이동풍|馬耳東風|말 마/귀 이/동녘 동/바람 풍|남의 말을 귀담아듣지 않고 흘려버림.|당나라 시인 이백의 시에서, 봄바람이 말의 귀를 스쳐도 말은 아무 느낌이 없다고 한 데서 나옴.
+백문불여일견|百聞不如一見|일백 백/들을 문/아닐 불/같을 여/하나 일/볼 견|백 번 듣는 것이 한 번 보는 것만 못함. 직접 경험해야 확실히 알 수 있음.|한나라 장수 조충국이 "백 번 듣는 것이 한 번 보는 것만 못하다."라며 직접 현장에 가겠다고 한 데서 나옴.
+선견지명|先見之明|먼저 선/볼 견/갈 지/밝을 명|앞일을 미리 내다보는 밝은 지혜.|후한의 양표가 아들을 잃고 "선견지명이 없었음이 부끄럽다."라고 한 데서 나옴.
+어부지리|漁夫之利|고기 잡을 어/사내 부/갈 지/이로울 리|둘이 다투는 사이에 엉뚱한 사람이 이익을 얻음.|도요새와 조개가 서로 물고 다투는 사이에 어부가 둘 다 잡았다는 이야기(『전국책』)에서 나옴.
+오십보백보|五十步百步|다섯 오/열 십/걸음 보/일백 백/걸음 보|조금 낫고 못한 차이는 있지만 본질적으로는 같음.|『맹자』에서, 전쟁터에서 오십 걸음 도망친 병사가 백 걸음 도망친 병사를 비웃었다는 이야기에서 나옴.
+우이독경|牛耳讀經|소 우/귀 이/읽을 독/글 경|쇠귀에 경 읽기. 아무리 가르쳐도 알아듣지 못함.|소의 귀에 대고 경전을 읽어 주어도 알아듣지 못한다는 우리 속담을 한자로 옮긴 말임.
+이구동성|異口同聲|다를 이/입 구/같을 동/소리 성|여러 사람의 말이 한결같음.|입은 다르지만 나오는 소리는 같다는 말에서 나옴.
+일취월장|日就月將|날 일/나아갈 취/달 월/나아갈 장|날마다 달마다 발전함.|『시경』의 '날로 나아가고 달로 나아간다'는 구절에서 나옴.
+자화자찬|自畵自讚|스스로 자/그림 화/스스로 자/기릴 찬|자기가 한 일을 스스로 자랑함.|자기가 그린 그림을 스스로 칭찬한다는 말에서 나옴.
+전화위복|轉禍爲福|구를 전/재앙 화/할 위/복 복|재앙이 바뀌어 오히려 복이 됨.|전국 시대 소진이 "재앙을 바꾸어 복으로 만든다."라고 한 말(『사기』)에서 나옴.
+청출어람|靑出於藍|푸를 청/날 출/어조사 어/쪽 람|제자나 후배가 스승이나 선배보다 더 나음.|『순자』의 "푸른색은 쪽풀에서 나왔지만 쪽풀보다 더 푸르다."라는 구절에서 나옴.
+칠전팔기|七顚八起|일곱 칠/넘어질 전/여덟 팔/일어날 기|여러 번 실패해도 굴하지 않고 다시 일어남.|일곱 번 넘어져도 여덟 번 일어난다는 말에서 나옴.
+팔방미인|八方美人|여덟 팔/모 방/아름다울 미/사람 인|여러 방면에 두루 뛰어난 사람.|어느 쪽에서 보아도 아름다운 사람이라는 말에서 나옴.
+학수고대|鶴首苦待|학 학/머리 수/쓸 고/기다릴 대|학처럼 목을 길게 빼고 몹시 기다림.|목이 긴 학이 고개를 쭉 빼고 기다리는 모습에 빗댄 말임.
+결초보은|結草報恩|맺을 결/풀 초/갚을 보/은혜 은|죽어서도 잊지 않고 은혜를 갚음.|춘추 시대 위과가 아버지의 첩을 살려 주었더니, 그 첩의 아버지 혼령이 풀을 묶어 적장을 넘어뜨려 은혜를 갚았다는 이야기에서 나옴.
+과유불급|過猶不及|지날 과/오히려 유/아닐 불/미칠 급|정도를 지나침은 미치지 못함과 같음.|『논어』에서 공자가 제자 자장과 자하를 비교하며 한 말에서 나옴.
+다다익선|多多益善|많을 다/많을 다/더할 익/좋을 선|많으면 많을수록 더 좋음.|한나라 장수 한신이 유방에게 "저는 군사가 많을수록 좋습니다."라고 한 데서 나옴.
+동고동락|同苦同樂|같을 동/쓸 고/같을 동/즐길 락|괴로움과 즐거움을 함께함.|'괴로움도 같이, 즐거움도 같이'라는 글자 그대로의 뜻에서 나옴.
+박장대소|拍掌大笑|칠 박/손바닥 장/큰 대/웃을 소|손뼉을 치며 크게 웃음.|손바닥을 치며 크게 웃는다는 글자 그대로의 뜻에서 나옴.
+사필귀정|事必歸正|일 사/반드시 필/돌아갈 귀/바를 정|모든 일은 반드시 바른길로 돌아감.|처음에는 옳지 못한 것이 이기는 듯해도 결국 바른 것이 이긴다는 뜻으로 쓰임.
+설상가상|雪上加霜|눈 설/위 상/더할 가/서리 상|어려운 일이 연거푸 겹쳐 일어남.|눈 위에 서리까지 덮인다는 말에서 나옴.
+안하무인|眼下無人|눈 안/아래 하/없을 무/사람 인|교만하여 다른 사람을 업신여김.|눈 아래에 사람이 없다는 말, 곧 남을 사람으로 보지 않는다는 데서 나옴.
+오매불망|寤寐不忘|잠 깰 오/잘 매/아닐 불/잊을 망|자나 깨나 잊지 못함.|『시경』의 첫 시 「관저」에서 그리운 사람을 자나 깨나 생각한다는 구절에서 나옴.`,
+'중급':`
+각골난망|刻骨難忘|새길 각/뼈 골/어려울 난/잊을 망|남에게 입은 은혜가 뼈에 새길 만큼 커서 잊히지 않음.|은혜를 뼈에 새겨 잊기 어렵다는 말에서 나옴.
+감언이설|甘言利說|달 감/말씀 언/이로울 이/말씀 설|귀가 솔깃하도록 비위를 맞추거나 이로운 조건을 내세워 꾀는 말.|달콤한 말과 이로운 말이라는 뜻에서 나옴.
+고진감래|苦盡甘來|쓸 고/다할 진/달 감/올 래|고생 끝에 즐거움이 옴.|쓴 것이 다하면 단 것이 온다는 말에서 나옴.
+괄목상대|刮目相對|긁을 괄/눈 목/서로 상/대할 대|학식이나 재주가 몰라볼 만큼 부쩍 늚.|오나라 장수 여몽이 열심히 공부해 달라지자 "선비는 사흘만 떨어져 있어도 눈을 비비고 다시 봐야 한다."라고 한 데서 나옴.
+금상첨화|錦上添花|비단 금/위 상/더할 첨/꽃 화|좋은 일에 또 좋은 일이 더해짐.|송나라 왕안석의 시에 나오는 '비단 위에 꽃을 더한다'는 구절에서 나옴.
+기사회생|起死回生|일어날 기/죽을 사/돌아올 회/날 생|거의 죽을 뻔하다가 다시 살아남.|죽은 사람을 일으켜 살려 낸다는 말에서 나옴.
+노심초사|勞心焦思|일할 노/마음 심/탈 초/생각 사|몹시 마음을 쓰며 애를 태움.|『사기』에서 월왕 구천이 복수를 위해 몸을 괴롭히고 애를 태웠다는 데서 나옴.
+동병상련|同病相憐|같을 동/병 병/서로 상/불쌍히 여길 련|어려운 처지에 있는 사람끼리 서로 가엾게 여김.|오자서가 자기처럼 아버지를 잃고 도망 온 백비를 도우며 "같은 병을 앓는 사람끼리 서로 불쌍히 여긴다."라고 한 데서 나옴.
+등하불명|燈下不明|등잔 등/아래 하/아닐 불/밝을 명|등잔 밑이 어둡다. 가까이 있는 것을 오히려 잘 모름.|등잔 바로 아래가 가장 어둡다는 우리 속담을 한자로 옮긴 말임.
+막상막하|莫上莫下|없을 막/위 상/없을 막/아래 하|더 낫고 못함의 차이가 거의 없음.|위도 없고 아래도 없다는 말에서 나옴.
+문전성시|門前成市|문 문/앞 전/이룰 성/저자 시|찾아오는 사람이 많아 집 앞이 시장처럼 붐빔.|한나라 정숭의 집 앞에 사람이 시장처럼 모여들었다는 이야기(『한서』)에서 나옴.
+반신반의|半信半疑|반 반/믿을 신/반 반/의심할 의|반은 믿고 반은 의심함.|반쯤 믿고 반쯤 의심한다는 글자 그대로의 뜻에서 나옴.
+배은망덕|背恩忘德|등 배/은혜 은/잊을 망/덕 덕|남에게 입은 은덕을 저버리고 배신함.|은혜를 등지고 덕을 잊는다는 말에서 나옴.
+사면초가|四面楚歌|넉 사/낯 면/초나라 초/노래 가|사방이 적에게 둘러싸인 외롭고 곤란한 처지.|항우가 해하에서 포위되었을 때 사방에서 초나라 노래가 들려오자 초나라가 이미 항복한 줄 알고 절망했다는 이야기에서 나옴.
+새옹지마|塞翁之馬|변방 새/늙은이 옹/갈 지/말 마|인생의 좋고 나쁜 일은 늘 바뀌어 미리 알 수 없음.|변방 노인의 말이 달아났다가 좋은 말을 데려오고, 아들이 그 말에서 떨어져 다쳤지만 덕분에 전쟁에 끌려가지 않았다는 이야기에서 나옴.
+수수방관|袖手傍觀|소매 수/손 수/곁 방/볼 관|간섭하거나 거들지 않고 그대로 내버려 둠.|손을 소매에 넣고(팔짱을 끼고) 곁에서 보기만 한다는 말에서 나옴.
+심사숙고|深思熟考|깊을 심/생각 사/익을 숙/생각할 고|깊이 생각하고 오래 따져 봄.|깊이 생각하고 충분히 헤아린다는 글자 그대로의 뜻에서 나옴.
+언중유골|言中有骨|말씀 언/가운데 중/있을 유/뼈 골|예사로운 말 속에 단단한 속뜻이 들어 있음.|말 속에 뼈가 있다는 말에서 나옴.
+역지사지|易地思之|바꿀 역/땅 지/생각 사/갈 지|처지를 바꾸어 생각해 봄.|『맹자』에서 훌륭한 사람들은 처지를 바꾸었어도 모두 그렇게 했을 것이라고 한 말에서 나옴.
+온고지신|溫故知新|익힐 온/옛 고/알 지/새 신|옛것을 익혀 새것을 앎.|『논어』의 "옛것을 익혀 새것을 알면 스승이 될 수 있다."라는 공자의 말에서 나옴.
+와신상담|臥薪嘗膽|누울 와/섶 신/맛볼 상/쓸개 담|원수를 갚거나 목표를 이루기 위해 괴로움을 참고 견딤.|오왕 부차는 장작 위에서 자고, 월왕 구천은 쓸개를 맛보며 복수를 다짐했다는 이야기에서 나옴.
+용두사미|龍頭蛇尾|용 용/머리 두/뱀 사/꼬리 미|처음은 거창하지만 끝은 보잘것없음.|송나라의 한 스님이 처음만 그럴듯한 상대를 두고 '용의 머리에 뱀의 꼬리'라고 한 데서 나옴.
+우공이산|愚公移山|어리석을 우/공평할 공/옮길 이/메 산|어떤 일이든 꾸준히 노력하면 반드시 이룰 수 있음.|『열자』에서 우공이라는 노인이 집 앞의 산을 옮기려고 흙을 나르자 감동한 하늘이 산을 옮겨 주었다는 이야기에서 나옴.
+유유상종|類類相從|무리 유/무리 유/서로 상/좇을 종|같은 무리끼리 서로 어울려 사귐.|비슷한 무리끼리 서로 따른다는 말에서 나옴.
+일편단심|一片丹心|하나 일/조각 편/붉을 단/마음 심|한 조각 붉은 마음. 변하지 않는 참된 마음.|정몽주의 시조 「단심가」의 '임 향한 일편단심이야 가실 줄이 있으랴'로 널리 알려짐.
+자포자기|自暴自棄|스스로 자/사나울 포/스스로 자/버릴 기|절망하여 스스로 자신을 포기하고 돌보지 않음.|『맹자』에서 스스로를 해치고 스스로를 버리는 사람과는 함께 일할 수 없다고 한 말에서 나옴.
+조삼모사|朝三暮四|아침 조/석 삼/저물 모/넉 사|눈앞의 차이만 알고 결과가 같음을 모름. 잔꾀로 남을 속임.|원숭이에게 도토리를 아침에 셋, 저녁에 넷 준다니 화를 내고, 아침에 넷, 저녁에 셋 준다니 좋아했다는 이야기(『열자』)에서 나옴.
+주객전도|主客顚倒|주인 주/손 객/넘어질 전/넘어질 도|주인과 손님의 자리가 바뀜. 중요한 것과 덜 중요한 것의 순서가 뒤바뀜.|주인과 손님이 뒤집혔다는 말에서 나옴.
+지피지기|知彼知己|알 지/저 피/알 지/몸 기|상대를 알고 나를 앎.|『손자병법』의 "상대를 알고 나를 알면 백 번 싸워도 위태롭지 않다."라는 말에서 나옴.
+천고마비|天高馬肥|하늘 천/높을 고/말 마/살찔 비|하늘이 높고 말이 살찐다는 뜻으로, 살기 좋은 가을을 이름.|원래는 가을에 살찐 말을 타고 쳐들어오는 북방 흉노를 경계하던 말에서 나옴.
+타산지석|他山之石|다를 타/메 산/갈 지/돌 석|다른 사람의 하찮은 말이나 행동도 나를 닦는 데 도움이 됨.|『시경』의 '다른 산의 거친 돌도 옥을 가는 데 쓸 수 있다'는 구절에서 나옴.
+토사구팽|兎死狗烹|토끼 토/죽을 사/개 구/삶을 팽|필요할 때는 쓰다가 쓸모가 없어지면 버림.|한나라 한신이 붙잡혀 가며 "토끼를 다 잡으면 사냥개를 삶는다."라고 탄식한 데서 나옴.
+형설지공|螢雪之功|반딧불 형/눈 설/갈 지/공 공|어려운 환경에서도 부지런히 공부해 얻은 보람.|진나라의 차윤은 반딧불 빛으로, 손강은 눈에 비친 빛으로 책을 읽었다는 이야기에서 나옴.
+화룡점정|畵龍點睛|그림 화/용 룡/점 점/눈동자 정|가장 중요한 부분을 마무리하여 일을 완성함.|양나라 화가 장승요가 용 그림에 눈동자를 그려 넣자 용이 하늘로 날아갔다는 이야기에서 나옴.
+호시탐탐|虎視眈眈|범 호/볼 시/노려볼 탐/노려볼 탐|범이 먹이를 노리듯 기회를 엿보며 가만히 기다림.|『주역』에서 호랑이가 먹이를 노려보는 모습을 나타낸 말에서 나옴.`,
+'고급':`
+각주구검|刻舟求劍|새길 각/배 주/구할 구/칼 검|융통성 없이 낡은 생각만 고집하는 어리석음.|초나라 사람이 배에서 칼을 빠뜨리고 뱃전에 표시를 해 두었다가, 배가 멈춘 뒤 그 표시 아래에서 칼을 찾았다는 이야기(『여씨춘추』)에서 나옴.
+계륵|鷄肋|닭 계/갈빗대 륵|닭의 갈비. 큰 쓸모는 없지만 버리기는 아까운 것.|조조가 한중 전투에서 암호를 '계륵'이라 하자, 신하 양수가 철수하려는 뜻임을 알아챘다는 이야기에서 나옴.
+교언영색|巧言令色|공교할 교/말씀 언/좋을 영/빛 색|남의 환심을 사려고 꾸며 대는 말과 얼굴빛.|『논어』의 "교언영색에는 어진 마음이 드물다."라는 공자의 말에서 나옴.
+구우일모|九牛一毛|아홉 구/소 우/하나 일/털 모|아주 많은 것 가운데 극히 적은 부분.|사마천이 자신의 죽음은 아홉 마리 소 가운데 털 한 가닥이 없어지는 것과 같다고 한 데서 나옴.
+군계일학|群鷄一鶴|무리 군/닭 계/하나 일/학 학|많은 사람 가운데 뛰어난 한 사람.|진나라 혜소를 보고 "닭의 무리 속에 있는 한 마리 학 같다."라고 한 데서 나옴.
+권토중래|捲土重來|말 권/흙 토/거듭 중/올 래|한 번 실패한 뒤 힘을 길러 다시 도전함.|당나라 시인 두목이 항우를 안타까워하며 '흙먼지를 일으키며 다시 쳐들어올 수도 있었다'고 쓴 시에서 나옴.
+남가일몽|南柯一夢|남녘 남/가지 가/하나 일/꿈 몽|한때의 헛된 부귀영화.|순우분이 꿈속에서 남가군 태수로 부귀를 누렸는데, 깨어 보니 느티나무 남쪽 가지 아래 개미굴이었다는 이야기에서 나옴.
+낭중지추|囊中之錐|주머니 낭/가운데 중/갈 지/송곳 추|재능이 뛰어난 사람은 숨어 있어도 저절로 드러남.|조나라 평원군이 "뛰어난 사람은 주머니 속의 송곳처럼 끝이 드러난다."라고 하자 모수가 자신을 추천했다는 이야기에서 나옴.
+누란지위|累卵之危|포갤 누/알 란/갈 지/위태할 위|층층이 쌓아 놓은 알처럼 몹시 위태로운 상황.|『사기』에서 범저가 나라의 형세를 '쌓아 놓은 알보다 위태롭다'고 한 데서 나옴.
+당랑거철|螳螂拒轍|사마귀 당/사마귀 랑/막을 거/바퀴 자국 철|제 힘도 모르고 강한 상대에게 덤빔.|제나라 장공의 수레 앞에서 사마귀가 앞발을 들고 수레바퀴를 막으려 했다는 이야기에서 나옴.
+구밀복검|口蜜腹劍|입 구/꿀 밀/배 복/칼 검|말로는 친한 척하지만 속으로는 해칠 마음을 품음.|당나라 재상 이임보가 입으로는 달콤한 말을 하면서 뒤로는 사람을 해쳤다는 데서 나옴.
+아전인수|我田引水|나 아/밭 전/끌 인/물 수|자기에게만 이롭게 생각하거나 행동함.|'제 논에 물 대기'라는 뜻으로, 자기 논에만 물을 끌어 댄다는 말에서 나옴.
+견강부회|牽强附會|끌 견/강할 강/붙을 부/모일 회|이치에 맞지 않는 말을 억지로 끌어다 자기 주장에 맞춤.|억지로 끌어당겨 갖다 붙인다는 말에서 나옴.
+부화뇌동|附和雷同|붙을 부/화할 화/우레 뇌/한가지 동|줏대 없이 남의 의견에 따라 움직임.|『예기』에서 우레가 치면 만물이 따라 울린다는 '뇌동'을 경계한 말에서 나옴.
+후안무치|厚顔無恥|두터울 후/낯 안/없을 무/부끄러울 치|낯가죽이 두꺼워 부끄러움을 모름.|얼굴이 두꺼워 부끄러움이 없다는 말에서 나옴.
+수주대토|守株待兎|지킬 수/그루 주/기다릴 대/토끼 토|한 가지 일에 얽매여 융통성 없이 요행만 바람.|『한비자』에서 송나라 농부가 그루터기에 부딪혀 죽은 토끼를 얻은 뒤, 일을 그만두고 그루터기만 지켰다는 이야기에서 나옴.
+순망치한|脣亡齒寒|입술 순/망할 망/이 치/찰 한|가까운 사이의 하나가 망하면 다른 하나도 위태로움.|진나라가 괵나라를 치려고 우나라에 길을 빌리자, 궁지기가 "입술이 없으면 이가 시리다."라며 반대한 이야기에서 나옴.
+양두구육|羊頭狗肉|양 양/머리 두/개 구/고기 육|겉은 그럴듯하지만 속은 변변치 않음.|가게 앞에 양 머리를 걸어 놓고 실제로는 개고기를 판다는 말에서 나옴.
+연목구어|緣木求魚|인연 연/나무 목/구할 구/물고기 어|불가능한 일을 굳이 하려 함.|『맹자』에서 힘으로 천하를 얻으려는 제나라 왕에게 '나무에 올라가 물고기를 구하는 격'이라고 한 데서 나옴.
+오리무중|五里霧中|다섯 오/마을 리/안개 무/가운데 중|일의 방향이나 갈피를 전혀 잡을 수 없음.|후한의 장해가 도술로 오 리(약 2km)에 걸친 안개를 일으켰다는 이야기에서 나옴.
+결자해지|結者解之|맺을 결/사람 자/풀 해/갈 지|자기가 저지른 일은 자기가 해결해야 함.|매듭을 묶은 사람이 그 매듭을 풀어야 한다는 말에서 나옴.
+전전긍긍|戰戰兢兢|싸울 전/싸울 전/떨릴 긍/떨릴 긍|몹시 두려워 벌벌 떨며 조심함.|『시경』에서 깊은 못가에 서 있는 듯, 얇은 얼음을 밟는 듯 두려워한다는 구절에서 나옴.
+절차탁마|切磋琢磨|끊을 절/갈 차/쪼을 탁/갈 마|학문이나 인격을 부지런히 갈고닦음.|『시경』과 『논어』에서 옥돌을 자르고, 갈고, 쪼고, 다듬듯이 자신을 닦는다는 데서 나옴.
+정저지와|井底之蛙|우물 정/밑 저/갈 지/개구리 와|우물 안 개구리. 보고 들은 것이 좁아 세상을 모름.|『장자』에서 우물 안 개구리에게는 바다를 이야기할 수 없다고 한 데서 나옴.
+호가호위|狐假虎威|여우 호/빌릴 가/범 호/위엄 위|남의 권세를 빌려 위세를 부림.|『전국책』에서 여우가 호랑이를 뒤에 세우고 걸어 다른 짐승들이 도망치게 했다는 이야기에서 나옴.
+환골탈태|換骨奪胎|바꿀 환/뼈 골/빼앗을 탈/아이 밸 태|몰라볼 만큼 모습이나 됨됨이가 좋게 바뀜.|원래 옛 시를 바탕으로 새로운 작품을 짓는 방법을 이르던 송나라 시인들의 말에서 나옴.
+표리부동|表裏不同|겉 표/속 리/아닐 부/한가지 동|겉으로 드러나는 것과 속마음이 다름.|겉과 속이 같지 않다는 말에서 나옴.
+맥수지탄|麥秀之嘆|보리 맥/빼어날 수/갈 지/탄식할 탄|나라가 망한 것을 한탄함.|은나라가 망한 뒤 기자가 옛 도읍에 보리만 무성한 것을 보고 슬퍼했다는 이야기에서 나옴.
+백척간두|百尺竿頭|일백 백/자 척/장대 간/머리 두|몹시 위태롭고 어려운 처지.|백 자나 되는 높은 장대 끝에 서 있다는 말에서 나옴.
+곡학아세|曲學阿世|굽을 곡/배울 학/아첨할 아/인간 세|바른 학문을 굽혀 세상 사람들에게 아첨함.|한나라 원고생이 공손홍에게 "학문을 굽혀 세상에 아첨하지 말라."라고 한 데서 나옴.`};
+
+const LV=['초급','중급','고급'], BY={}, ALL=[], IDX={};
+for(const l of LV){BY[l]=RAW[l].trim().split('\n').map(s=>{const [k,h,e,m,o]=s.split('|').map(x=>x.trim());const it={k,h:[...h],e:e.split('/'),m,o,l};ALL.push(it);IDX[k]=it;return it})}
+const SETS=l=>{const a=BY[l],r=[];for(let i=0;i<a.length;i+=5)r.push(a.slice(i,i+5));return r};
+const LVINFO={'초급':['새싹 단계','자주 쓰고 뜻을 짐작하기 쉬운 말'],'중급':['잎새 단계','교과서와 문학에 자주 나오는 말'],'고급':['나무 단계','수능·내신에 자주 나오는 고사']};
+const ICON={
+'초급':'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#d7f4ec"/><path d="M27 44V26" stroke="#178a72" stroke-width="4" stroke-linecap="round"/><path d="M27 30c-10 0-14-6-14-12 8 0 14 4 14 12z" fill="#2bb99a"/><path d="M27 26c0-8 6-12 14-12 0 7-5 12-14 12z" fill="#6fd6bd"/></svg>',
+'중급':'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#fff7c7"/><path d="M14 40C14 22 26 12 42 12c0 18-10 28-28 28z" fill="#2bb99a"/><path d="M14 40L34 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+'고급':'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#d7f4ec"/><rect x="24" y="30" width="6" height="14" rx="2" fill="#8a6a4a"/><circle cx="27" cy="22" r="12" fill="#2bb99a"/><circle cx="19" cy="28" r="7" fill="#178a72"/><circle cx="35" cy="28" r="7" fill="#178a72"/><circle cx="31" cy="17" r="3" fill="#ffe14d"/></svg>',
+final:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#fff"/><path d="M17 14h20v8a10 10 0 0 1-20 0z" fill="#f2c900"/><path d="M17 17h-5c0 6 3 9 7 9M37 17h5c0 6-3 9-7 9" stroke="#f2c900" stroke-width="3" fill="none"/><rect x="24" y="31" width="6" height="6" fill="#e0b400"/><rect x="18" y="37" width="18" height="5" rx="2" fill="#173a33"/></svg>',
+note:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#fff"/><rect x="15" y="12" width="24" height="30" rx="4" fill="#ff7a6b"/><path d="M20 21h14M20 27h14M20 33h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'};
+const PRAISE=['정답이에요! 고사성어 박사가 되어 가고 있어요!','완벽해요! 청출어람이 따로 없네요!','대단해요! 실력이 일취월장하고 있어요!','딩동댕! 정확하게 알고 있군요!','멋져요! 이 기세로 쭉 가 봐요!','훌륭해요! 금상첨화 같은 실력이에요!','최고예요! 군계일학이 바로 여기 있었네요!'];
+const CHEER=['괜찮아요! 칠전팔기 정신으로 다시 도전!','아깝다! 한 번 더 보면 꼭 기억날 거예요.','틀려도 괜찮아요. 지금 알았으니 이제 내 것이에요!','실수는 배움의 시작이에요. 힘내요!','고진감래! 조금만 더 하면 실력이 쑥쑥 늘어요.','오답노트에 담아 두었어요. 다시 보면 금방 외워져요!'];
+
+const app=document.getElementById('app'), fx=document.getElementById('fx');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mem={};
+const store={get(k){try{const v=localStorage.getItem(k);return v==null?(mem[k]??null):JSON.parse(v)}catch(e){return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let name=store.get('gosa:name')||'', U=null, soundOn=store.get('gosa:sound')!==false, S={}, Q=null;
+const loadU=()=>{U=store.get('gosa:u:'+name)||{};U.wrong=(U.wrong||[]).filter(k=>IDX[k]);U.best=U.best||{}};
+const saveU=()=>store.set('gosa:u:'+name,U);
+if(name)loadU();
+
+// 효과음
+let ac=null;
+function play(kind){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t0=ac.currentTime;
+ const seq={ok:[[784,0,.14],[1047,.11,.3]],no:[[330,0,.2,'triangle'],[247,.17,.35,'triangle']],win:[[523,0,.14],[659,.12,.14],[784,.24,.14],[1047,.36,.5]],tap:[[620,0,.06,'triangle']]}[kind];
+ for(const [f,st,du,ty] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(.22,t0+st+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+st+du);o.connect(g);g.connect(ac.destination);o.start(t0+st);o.stop(t0+st+du+.05)}}catch(e){}}
+
+// 정답 효과: 별 팡팡 / 하트 둥실 / 만점 꽃가루
+const STAR='<path d="M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6l-6.6 3.9 1.7-7.4-5.6-5 7.4-.7z"/>';
+const HEART='<path d="M12 21.5S3.5 16.4 1.7 10.8C.6 7.2 3 3.5 6.7 3.5c2.3 0 3.8 1.3 5.3 3.1 1.5-1.8 3-3.1 5.3-3.1 3.7 0 6.1 3.7 5 7.3C20.5 16.4 12 21.5 12 21.5z"/>';
+const COLS=['#ffe14d','#2bb99a','#ff7a6b','#ff9ec4','#7fd8ff','#ffc23d'];
+function spark(html,cls,style){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.innerHTML=html;s.setAttribute('class',cls);Object.assign(s.style,style);s.addEventListener('animationend',()=>s.remove());fx.appendChild(s)}
+function celebrate(el){
+ if(Math.random()<.5){const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(let i=0;i<18;i++){const a=Math.PI*2*i/18+Math.random()*.3,d=90+Math.random()*110,z=14+Math.random()*20;
+   spark(STAR,'p',{left:x+'px',top:y+'px',width:z+'px',height:z+'px',fill:pick(COLS),'--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px','--r':(Math.random()*360-180)+'deg'})}}
+ else{for(let i=0;i<16;i++){const z=20+Math.random()*26;
+  spark(HEART,'h',{left:(5+Math.random()*90)+'%',top:'92%',width:z+'px',height:z+'px',fill:pick(['#ff7a6b','#ff9ec4','#ff5c8a','#ffe14d']),animationDelay:(Math.random()*.5)+'s','--dx':(Math.random()*80-40)+'px','--r':(Math.random()*40-20)+'deg'})}}}
+function confetti(){for(let i=0;i<70;i++){const z=8+Math.random()*12;spark(Math.random()<.5?STAR:'<rect x="4" y="2" width="16" height="20" rx="3"/>','cf',{left:Math.random()*100+'%',top:'0',width:z+'px',height:z+'px',fill:pick(COLS),animationDelay:(Math.random()*1.2)+'s','--t':(2+Math.random()*1.8)+'s','--dx':(Math.random()*120-60)+'px','--r':(Math.random()*720)+'deg'})}}
+
+function head(){const w=document.getElementById('who'),s=document.getElementById('snd');w.hidden=!name;w.textContent=name?name+' 님':'';w.title='이름 바꾸기';s.textContent=soundOn?'소리 켬':'소리 끔';s.setAttribute('aria-pressed',soundOn)}
+function go(screen,args={}){S={screen,...args};render();window.scrollTo(0,0)}
+function render(){head();if(!name&&S.screen!=='name'){S={screen:'name'}}({name:vName,home:vHome,level:vLevel,study:vStudy,quiz:vQuiz,result:vResult,wrong:vWrong})[S.screen]()}
+
+function vName(){app.innerHTML=`<div class="card namecard"><svg viewBox="0 0 54 54" width="72" height="72" aria-hidden="true">${ICON['초급'].replace(/<\/?svg[^>]*>/g,'')}</svg>
+<h1>반가워요!</h1><p class="lead">이름을 적으면 점수와 오답노트가 이름별로 저장돼요.</p>
+<form id="nf"><label for="nm" class="q">이름</label><input id="nm" maxlength="12" autocomplete="off" placeholder="예: 김민지" value="${esc(name)}"><div class="err" id="ne"></div><button class="btn" type="submit">공부 시작하기</button></form></div>`;
+ const f=document.getElementById('nf'),i=document.getElementById('nm');i.focus();
+ f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){document.getElementById('ne').textContent='이름을 입력해 주세요.';return}name=v;store.set('gosa:name',v);loadU();play('tap');go('home')})}
+
+function vHome(){const wc=U.wrong.length;
+ app.innerHTML=`<section class="hero"><h1>${esc(name)} 님, 오늘도 <b>한 걸음</b>씩!</h1><p class="lead">고사성어 100개를 5개씩 카드로 공부하고 퀴즈로 확인해요.</p></section>
+<div class="grid">${LV.map(l=>`<button class="lv" data-act="level" data-l="${l}">${ICON[l]}<span><h2>${l}</h2><small>${LVINFO[l][0]} · ${BY[l].length}개 · ${SETS(l).length}세트</small><small>${LVINFO[l][1]}</small></span></button>`).join('')}
+<button class="lv" data-act="note">${ICON.note}<span><h2>오답노트 ${wc?`<span class="badge">${wc}</span>`:''}</h2><small>틀린 고사성어만 모아 다시 공부해요</small></span></button>
+<button class="lv final" data-act="final">${ICON.final}<span><h2>최종 테스트</h2><small>100개 전체에서 무작위 8문제 · 실력을 확인해 보세요!</small></span></button></div>`}
+
+function vLevel(){const l=S.l,sets=SETS(l);
+ app.innerHTML=`<button class="back" data-act="home">← 처음으로</button><h1>${l} <small style="font-size:.5em;color:var(--sub)">${LVINFO[l][0]}</small></h1><p class="lead">세트를 골라 5개씩 공부하고, 바로 확인 퀴즈(5문제)를 풀어요.</p>
+<div class="sets">${sets.map((s,i)=>{const b=U.best[l+'-'+i];return `<button class="set" data-act="study" data-l="${l}" data-s="${i}"><strong>${i+1}세트 ${b!=null?`<em>최고 ${b}/5</em>`:''}</strong><span>${s.map(x=>x.k).join(' · ')}</span></button>`}).join('')}</div>
+<div class="card row" style="justify-content:space-between"><div><h3>${l} 퀴즈</h3><p class="q" style="margin:0">${l} ${BY[l].length}개 중 무작위 8문제${U.best[l+'-quiz']!=null?` · 최고 ${U.best[l+'-quiz']}/8`:''}</p></div><button class="btn y" data-act="lvquiz" data-l="${l}">8문제 풀기</button></div>`}
+
+function vStudy(){const set=SETS(S.l)[S.s],i=S.i||0,it=set[i];
+ app.innerHTML=`<button class="back" data-act="level" data-l="${S.l}">← ${S.l} 세트 목록</button>
+<div class="card"><div class="meta"><span>${S.l} · ${S.s+1}세트 공부</span><span class="dots">${set.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span><span>${i+1} / ${set.length}</span></div>
+<h2 class="word">${it.k}</h2>
+<div class="hz">${it.h.map((c,j)=>`<div><b>${c}</b><span>${it.e[j]||''}</span></div>`).join('')}</div>
+<div class="box mean"><h3>뜻</h3><p>${it.m}</p></div>
+<div class="box orig"><h3>유래</h3><p>${it.o}</p></div>
+<div class="row end"><button class="btn g" data-act="prev" ${i?'':'disabled'}>◀ 이전</button>${i<set.length-1?`<button class="btn" data-act="next">다음 ▶</button>`:`<button class="btn y" data-act="setquiz">확인 퀴즈 풀기</button>`}</div></div>`}
+
+function startQuiz(items,pool,mode,title){Q={title,mode,i:0,score:0,res:[],items:shuffle(items).map(it=>({it,ch:shuffle([it,...shuffle(pool.filter(x=>x!==it)).slice(0,3)])}))};go('quiz')}
+
+function vQuiz(){const q=Q.items[Q.i];
+ app.innerHTML=`<button class="back" data-act="quit">← 그만하기</button>
+<div class="card"><div class="meta"><span>${Q.title}</span><span class="dots">${Q.items.map((_,j)=>`<i class="${j<Q.res.length?(Q.res[j]?'ok':'no'):''}"></i>`).join('')}</span><span>${Q.i+1} / ${Q.items.length}</span></div>
+<p class="q">다음 뜻에 알맞은 고사성어를 고르세요.</p><p class="qm">${q.it.m}</p>
+<div class="ch">${q.ch.map((c,j)=>`<button data-act="ans" data-j="${j}"><b>${c.k}</b><small>${c.h.join('')}</small></button>`).join('')}</div>
+<div class="fb" id="fb" role="status"></div></div>`}
+
+function answer(btn){const q=Q.items[Q.i];if(Q.res.length>Q.i)return;const c=q.ch[+btn.dataset.j],ok=c===q.it;Q.res.push(ok);
+ const bs=app.querySelectorAll('.ch button');bs.forEach((b,j)=>{b.disabled=true;if(q.ch[j]===q.it)b.classList.add('right')});
+ const fb=document.getElementById('fb');
+ if(ok){Q.score++;btn.classList.add('right');play('ok');celebrate(btn);if(Q.mode.t==='wrong'){U.wrong=U.wrong.filter(k=>k!==q.it.k);saveU()}
+  fb.className='fb show ok';fb.innerHTML=`<strong>${pick(PRAISE)}</strong><p>${q.it.k}(${q.it.h.join('')}) — ${q.it.o}</p>`}
+ else{btn.classList.add('wrong');play('no');if(!U.wrong.includes(q.it.k)){U.wrong.push(q.it.k);saveU()}
+  fb.className='fb show no';fb.innerHTML=`<strong>${pick(CHEER)}</strong><p>정답은 <b>${q.it.k}(${q.it.h.join('')})</b>이에요. ${q.it.o}</p>`}
+ const last=Q.i===Q.items.length-1;fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn${last?' y':''}" data-act="qnext">${last?'결과 보기':'다음 문제 ▶'}</button></div>`);
+ fb.querySelector('button').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+function finish(){const m=Q.mode,n=Q.items.length;const key=m.t==='set'?m.l+'-'+m.s:m.t==='level'?m.l+'-quiz':m.t==='final'?'final':null;
+ if(key){U.best[key]=Math.max(U.best[key]??0,Q.score);saveU()}go('result')}
+
+function vResult(){const n=Q.items.length,sc=Q.score,r=sc/n,d=new Date();
+ const msg=r===1?['만점이에요!',`${esc(name)} 님은 진정한 고사성어 달인!`]:r>=.75?['아주 잘했어요!','조금만 더 하면 만점이에요. 틀린 것만 다시 볼까요?']:r>=.5?['좋아요, 절반 넘게 맞혔어요!','오답노트로 복습하면 실력이 일취월장할 거예요.']:['다시 도전해 봐요!','카드를 한 번 더 보고 풀면 금방 늘어요. 칠전팔기!'];
+ const miss=Q.items.filter((_,j)=>!Q.res[j]).map(x=>x.it);const m=Q.mode;
+ const next=m.t==='set'&&m.s<SETS(m.l).length-1?`<button class="btn" data-act="study" data-l="${m.l}" data-s="${m.s+1}">다음 세트 공부 ▶</button>`:'';
+ app.innerHTML=`<div class="card score"><p class="q">${Q.title} 결과 · ${esc(name)} · ${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</p>
+${r===1?'<div class="stamp">참 잘했어요</div>':''}<div class="big">${sc}<small> / ${n}</small></div><h2>${msg[0]}</h2><p class="lead" style="margin-bottom:6px">${msg[1]}</p>
+${miss.length?`<div class="list">${miss.map(it=>`<div class="item"><div class="hd"><b>${it.k}</b><i>${it.h.join('')}</i></div><p>${it.m}</p></div>`).join('')}</div>`:''}
+<div class="row" style="justify-content:center;margin-top:20px">${next}<button class="btn y" data-act="retry">다시 풀기</button>${miss.length?`<button class="btn g" data-act="note">오답노트 보기</button>`:''}<button class="btn g" data-act="home">처음으로</button></div></div>`;
+ if(r===1){play('win');confetti()}}
+
+function vWrong(){const list=U.wrong.map(k=>IDX[k]);
+ app.innerHTML=`<button class="back" data-act="home">← 처음으로</button><h1>${esc(name)} 님의 오답노트</h1><p class="lead">퀴즈에서 틀린 고사성어가 모여요. 오답 퀴즈에서 맞히거나 '외웠어요'를 누르면 빠져요.</p>
+${list.length?`<div class="row" style="margin-bottom:6px"><button class="btn" data-act="wquiz">오답 퀴즈 풀기 (${Math.min(8,list.length)}문제)</button></div>
+<div class="list">${list.map(it=>`<div class="item"><div class="hd"><b>${it.k}</b><i>${it.h.join('')}</i><button class="mini" data-act="del" data-k="${it.k}">외웠어요 ✓</button></div><p class="q" style="margin:2px 0">${it.h.map((c,j)=>c+' '+it.e[j]).join(' · ')}</p><p>${it.m}</p><p class="o">유래: ${it.o}</p></div>`).join('')}</div>`
+:`<div class="card empty"><h2>오답노트가 비어 있어요</h2><p>틀린 문제가 없거나 모두 외웠어요. 멋져요!</p><button class="btn" data-act="home">공부하러 가기</button></div>`}`}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,d=b.dataset;
+ if(a!=='ans'&&a!=='sound')play('tap');
+ switch(a){
+ case 'home':go(name?'home':'name');break;
+ case 'rename':go('name');break;
+ case 'sound':soundOn=!soundOn;store.set('gosa:sound',soundOn);head();play('tap');break;
+ case 'level':go('level',{l:d.l});break;
+ case 'note':go('wrong');break;
+ case 'study':go('study',{l:d.l,s:+d.s,i:0});break;
+ case 'prev':S.i--;render();break;
+ case 'next':S.i++;render();break;
+ case 'setquiz':startQuiz(SETS(S.l)[S.s],BY[S.l],{t:'set',l:S.l,s:S.s},`${S.l} ${S.s+1}세트 확인 퀴즈`);break;
+ case 'lvquiz':startQuiz(shuffle(BY[d.l]).slice(0,8),BY[d.l],{t:'level',l:d.l},`${d.l} 퀴즈`);break;
+ case 'final':startQuiz(shuffle(ALL).slice(0,8),ALL,{t:'final'},'최종 테스트');break;
+ case 'wquiz':startQuiz(shuffle(U.wrong.map(k=>IDX[k])).slice(0,8),ALL,{t:'wrong'},'오답 퀴즈');break;
+ case 'ans':answer(b);break;
+ case 'qnext':if(Q.i<Q.items.length-1){Q.i++;render();window.scrollTo(0,0)}else finish();break;
+ case 'quit':go(Q.mode.t==='set'||Q.mode.t==='level'?'level':Q.mode.t==='wrong'?'wrong':'home',{l:Q.mode.l});break;
+ case 'retry':{const m=Q.mode;if(m.t==='set')startQuiz(SETS(m.l)[m.s],BY[m.l],m,Q.title);else if(m.t==='level')startQuiz(shuffle(BY[m.l]).slice(0,8),BY[m.l],m,Q.title);else if(m.t==='final')startQuiz(shuffle(ALL).slice(0,8),ALL,m,Q.title);else if(U.wrong.length)startQuiz(shuffle(U.wrong.map(k=>IDX[k])).slice(0,8),ALL,m,Q.title);else go('wrong');break}
+ case 'del':U.wrong=U.wrong.filter(k=>k!==d.k);saveU();render();break;
+ }});
+document.addEventListener('keydown',e=>{if(S.screen!=='study'||e.target.tagName==='INPUT')return;const n=SETS(S.l)[S.s].length;if(e.key==='ArrowRight'&&S.i<n-1){S.i++;render()}if(e.key==='ArrowLeft'&&S.i>0){S.i--;render()}});
+go(name?'home':'name');
+}
+</script>
+</body>
+</html>
