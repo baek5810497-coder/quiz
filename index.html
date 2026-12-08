@@ -7,7 +7,7 @@
 <meta name="claude:search" content="중학생을 위한 고사성어 학습 퀴즈 앱입니다. 초급·중급·고급 100개 고사성어를 5개씩 카드로 공부하고(한자, 음과 뜻, 의미, 유래), 확인 퀴즈·수준별 퀴즈·최종 테스트를 객관식으로 풉니다. 민트와 레몬색의 산뜻한 화면에 정답 시 별과 하트 효과, 효과음, 오답노트, 이름 입력 기능이 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 밝고 다정한 선생님의 말투, 학생이 혼자서도 따라가는 학습장
    IDEA: 민트색 표지의 단어 카드 묶음, 한 장씩 넘기며 외우는 암기 카드
@@ -15,12 +15,12 @@
    COLOUR and TYPE: 민트 #2bb99a 주색, 레몬 #ffe14d 보조, 코랄 #ff7a6b 포인트 / Jua 제목, Gowun Dodum 본문, Noto Serif KR 한자
    LAYOUT: 가운데 한 열(최대 760px), 위쪽 민트 띠, 휴대폰에서도 그대로 한 열 */
 :root{color-scheme:light dark;
---bg:light-dark(#f4fbf8,#0d221e);--card:light-dark(#ffffff,#15322c);--ink:light-dark(#173a33,#e6f5f0);--sub:light-dark(#4f6f68,#a9c9c0);
+--bg:light-dark(#f4fbf8,#0d221e);--card:light-dark(#ffffff,#15322c);--ink:light-dark(#173a33,#e6f5f0);--sub:light-dark(#2f4f48,#c9e4dc);
 --mint:#2bb99a;--mint2:light-dark(#d7f4ec,#1d4a40);--mintd:light-dark(#178a72,#6fe0c4);--lemon:#ffe14d;--lemon2:light-dark(#fff7c7,#3d3a1a);
---coral:#ff7a6b;--coral2:light-dark(#ffe6e2,#4a2622);--line:light-dark(#d6ebe4,#2a4d45);--shadow:light-dark(0 6px 20px rgba(23,58,51,.08),0 6px 20px rgba(0,0,0,.35))}
+--coral:#ff7a6b;--coral2:light-dark(#ffe6e2,#4a2622);--line:light-dark(#c4e3d9,#2f5a50);--shadow:light-dark(0 6px 20px rgba(23,58,51,.08),0 6px 20px rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
@@ -28,20 +28,20 @@ button{cursor:pointer}
 .top .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-family:Jua,sans-serif;font-size:clamp(19px,5vw,24px);margin-right:auto;background:none;border:0;color:#fff;padding:4px 0;display:flex;align-items:center;gap:8px}
 .brand i{display:inline-block;width:30px;height:30px;border-radius:9px;background:var(--lemon);color:#173a33;font:900 18px/30px "Noto Serif KR",serif;text-align:center;font-style:normal}
-.chip{background:rgba(255,255,255,.2);border:0;border-radius:99px;padding:8px 14px;min-height:40px;color:#fff;font-size:15px}
+.chip{background:rgba(0,60,48,.22);font-weight:700;border:0;border-radius:99px;padding:8px 14px;min-height:40px;color:#fff;font-size:15px}
 .chip:hover{background:rgba(255,255,255,.32)}
 main{max-width:760px;margin:auto;padding:24px max(4vw,16px) 60px}
 h1,h2,h3{font-family:Jua,sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
 .lead{color:var(--sub);margin:6px 0 20px}
 .hero{background:var(--mint);color:#fff;margin:-24px calc(-1*max(4vw,16px)) 24px;padding:8px max(4vw,16px) 34px;border-radius:0 0 32px 32px}
-.hero .lead{color:#eafff9}
+.hero .lead{color:#fff;font-weight:500}
 .hero b{color:var(--lemon);font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lv{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);transition:transform .15s}
 .lv:hover{transform:translateY(-3px);border-color:var(--mint)}
 .lv svg{flex:none;width:54px;height:54px}
-.lv small{display:block;color:var(--sub);font-size:14px}
+.lv small{display:block;color:var(--sub);font-size:15px}
 .lv.final{grid-column:1/-1;background:var(--lemon);border-color:#f2c900;color:#173a33}
 .lv.final small{color:#5a5220}
 .lv.note{grid-column:1/-1;background:var(--coral2);border-color:transparent}
@@ -51,8 +51,8 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
 .set{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:44px}
 .set:hover{border-color:var(--mint)}
 .set strong{font-family:Jua,sans-serif;font-weight:400;font-size:20px;display:flex;justify-content:space-between;gap:8px}
-.set span{display:block;color:var(--sub);font-size:14px;line-height:1.5}
-.set em{font-style:normal;font-family:"Gowun Dodum";font-size:13px;background:var(--mint2);color:var(--mintd);border-radius:99px;padding:2px 9px;align-self:center}
+.set span{display:block;color:var(--sub);font-size:15px;line-height:1.5}
+.set em{font-style:normal;font-size:13px;background:var(--mint2);color:var(--mintd);border-radius:99px;padding:2px 9px;align-self:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:16px;padding:12px 22px;min-height:48px;font-family:Jua,sans-serif;font-size:19px;background:var(--mint);color:#fff;box-shadow:0 4px 0 var(--mintd)}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--mintd)}
 .btn.y{background:var(--lemon);color:#173a33;box-shadow:0 4px 0 #e0bf00}
@@ -61,26 +61,26 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row.end{justify-content:space-between;margin-top:18px}
 .card{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow);border:2px solid var(--line)}
-.meta{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:15px;margin-bottom:10px;gap:8px}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:16px;font-weight:700;margin-bottom:10px;gap:8px}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--mint)}.dots i.ok{background:var(--mint)}.dots i.no{background:var(--coral)}
 .word{font-size:clamp(30px,7vw,40px);text-align:center;margin:6px 0 14px}
-.hz{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.hz div{display:flex;flex-direction:column;align-items:center;background:var(--lemon2);border-radius:16px;padding:10px 8px 8px;width:clamp(72px,18vw,98px)}
+.hz{display:grid;grid-template-columns:repeat(var(--n),minmax(0,108px));justify-content:center;gap:8px;margin-bottom:22px}
+.hz div{display:flex;flex-direction:column;align-items:center;background:var(--lemon2);border:2px solid light-dark(#f5df6a,#5a5524);border-radius:16px;padding:10px 4px}
 .hz b{font:900 clamp(40px,10vw,58px)/1.1 "Noto Serif KR",serif;color:var(--ink)}
-.hz span{font-size:14px;color:var(--sub);white-space:nowrap;margin-top:4px}
+.hz span{font-size:16px;font-weight:700;color:var(--ink);text-align:center;line-height:1.3;word-break:keep-all;margin-top:6px;background:var(--card);border-radius:12px;padding:3px 8px}
 .box{border-radius:18px;padding:14px 18px;margin-top:12px}
 .box h3{font-size:18px;margin-bottom:4px}
-.box p{margin:0}
+.box p{margin:0;font-size:18px}
 .mean{background:var(--mint2)}.mean h3{color:var(--mintd)}
 .orig{background:var(--bg);border:2px dashed var(--line)}.orig h3{color:var(--coral)}
-.q{font-size:15px;color:var(--sub);margin:0 0 6px}
-.qm{font-size:clamp(20px,4.6vw,24px);line-height:1.45;background:var(--mint2);border-radius:18px;padding:18px 20px;margin:0 0 18px;font-weight:700}
+.q{font-size:16px;color:var(--sub);margin:0 0 6px}
+.qm{font-size:clamp(20px,4.6vw,24px);line-height:1.5;color:var(--ink);background:var(--mint2);border-radius:18px;padding:18px 20px;margin:0 0 18px;font-weight:700}
 .ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ch button{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 10px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s}
 .ch button:not([disabled]):hover{border-color:var(--mint);transform:translateY(-2px)}
 .ch b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(20px,5vw,25px)}
-.ch small{font-family:"Noto Serif KR",serif;color:var(--sub);font-size:14px}
-.ch button[disabled]{cursor:default;opacity:.55}
+.ch small{font-family:"Noto Serif KR",serif;color:var(--sub);font-size:16px;font-weight:600}
+.ch button[disabled]{cursor:default;opacity:.7}
 .ch button.right{border-color:var(--mint);background:var(--mint2);opacity:1}
 .ch button.wrong{border-color:var(--coral);background:var(--coral2);opacity:1}
 .fb{margin-top:16px;border-radius:18px;padding:14px 18px;display:none}
@@ -99,7 +99,7 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
 .item .hd b{font-family:Jua,sans-serif;font-weight:400;font-size:22px}
 .item .hd i{font:600 17px "Noto Serif KR",serif;font-style:normal;color:var(--sub)}
 .item p{margin:4px 0 0}
-.item .o{color:var(--sub);font-size:15px}
+.item .o{color:var(--sub);font-size:16px}
 .mini{background:var(--mint2);color:var(--mintd);border:0;border-radius:99px;padding:6px 14px;min-height:36px;font-size:14px;margin-left:auto}
 .empty{text-align:center;padding:40px 10px;color:var(--sub)}
 .namecard{max-width:440px;margin:20px auto;text-align:center}
@@ -114,8 +114,26 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
 @keyframes rise{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-75vh) scale(1.15) rotate(var(--r));opacity:0}}
 .cf{animation:fall var(--t) linear forwards}
 @keyframes fall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.fw{position:absolute;border-radius:50%;animation:fw var(--t) cubic-bezier(.15,.75,.35,1) forwards}
+@keyframes fw{0%{transform:translate(-50%,-50%) scale(1);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 40px)) scale(.3);opacity:0}}
+.ring{position:absolute;border-radius:50%;border:3px solid var(--c);width:20px;height:20px;animation:ring .6s ease-out forwards}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(-50%,-50%) scale(7);opacity:0}}
+.rk{position:absolute;width:4px;height:18px;border-radius:4px;animation:rk .45s ease-in forwards}
+@keyframes rk{0%{transform:translateY(55vh);opacity:.2}100%{transform:translateY(0);opacity:1}}
+.tw{position:absolute;animation:tw 1.2s ease-out forwards}
+@keyframes tw{0%{transform:translate(-50%,-50%) scale(0) rotate(0)}40%{transform:translate(-50%,-50%) scale(1.3) rotate(90deg)}100%{transform:translate(-50%,-50%) scale(0) rotate(200deg)}}
+.pt{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:400 clamp(44px,12vw,76px)/1 Jua,sans-serif;color:#ffe14d;-webkit-text-stroke:3px #178a72;paint-order:stroke fill;text-shadow:0 6px 0 rgba(23,90,75,.35);white-space:nowrap;text-align:center;animation:pt 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+.pt small{display:block;font-size:.45em;color:#fff;-webkit-text-stroke:2px #ff7a6b;margin-top:6px}
+@keyframes pt{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15);opacity:1}35%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-80%) scale(1);opacity:0}}
+.bounce{animation:bn .55s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bn{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.flash{position:fixed;inset:0;background:radial-gradient(circle,rgba(255,225,77,.35),transparent 70%);animation:fade .6s forwards}
+@media(prefers-reduced-motion:reduce){.fw,.ring,.rk,.tw,.pt,.bounce,.shake{animation:fade 1.2s forwards}}
+@keyframes fade{0%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.p,.h,.cf{animation:fade 1.2s forwards}@keyframes fade{0%{opacity:1}100%{opacity:0}}.lv,.ch button{transition:none}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.ch button{min-height:62px;flex-direction:row;gap:10px}}
+@media(max-width:600px){.hz{grid-template-columns:repeat(var(--m),minmax(0,1fr))}.hz span{font-size:15px;padding:3px 5px}.grid{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.ch button{min-height:62px;flex-direction:row;gap:10px}}
 </style>
 </head>
 <body>
@@ -262,7 +280,7 @@ if(name)loadU();
 // 효과음
 let ac=null;
 function play(kind){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t0=ac.currentTime;
- const seq={ok:[[784,0,.14],[1047,.11,.3]],no:[[330,0,.2,'triangle'],[247,.17,.35,'triangle']],win:[[523,0,.14],[659,.12,.14],[784,.24,.14],[1047,.36,.5]],tap:[[620,0,.06,'triangle']]}[kind];
+ const seq={ok:[[784,0,.14],[1047,.11,.3]],no:[[330,0,.2,'triangle'],[247,.17,.35,'triangle']],win:[[523,0,.14],[659,.12,.14],[784,.24,.14],[1047,.36,.5]],pang:[[1400,0,.08,'square'],[700,.03,.25,'triangle']],tap:[[620,0,.06,'triangle']]}[kind];
  for(const [f,st,du,ty] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(.22,t0+st+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+st+du);o.connect(g);g.connect(ac.destination);o.start(t0+st);o.stop(t0+st+du+.05)}}catch(e){}}
 
 // 정답 효과: 별 팡팡 / 하트 둥실 / 만점 꽃가루
@@ -276,6 +294,17 @@ function celebrate(el){
    spark(STAR,'p',{left:x+'px',top:y+'px',width:z+'px',height:z+'px',fill:pick(COLS),'--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px','--r':(Math.random()*360-180)+'deg'})}}
  else{for(let i=0;i<16;i++){const z=20+Math.random()*26;
   spark(HEART,'h',{left:(5+Math.random()*90)+'%',top:'92%',width:z+'px',height:z+'px',fill:pick(['#ff7a6b','#ff9ec4','#ff5c8a','#ffe14d']),animationDelay:(Math.random()*.5)+'s','--dx':(Math.random()*80-40)+'px','--r':(Math.random()*40-20)+'deg'})}}}
+function el(cls,style,html){const d=document.createElement('div');d.className=cls;Object.assign(d.style,style);if(html)d.innerHTML=html;d.addEventListener('animationend',()=>d.remove());fx.appendChild(d);return d}
+const later=(ms,f)=>setTimeout(f,ms);
+function firework(x,y){const c=pick(COLS),c2=pick(COLS),n=30;
+ el('ring',{left:x+'px',top:y+'px','--c':c});
+ for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.2,d=70+Math.random()*90,z=5+Math.random()*6;
+  el('fw',{left:x+'px',top:y+'px',width:z+'px',height:z+'px',background:i%2?c:c2,boxShadow:`0 0 8px ${c}`,'--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px','--t':(.8+Math.random()*.5)+'s'})}
+ for(let i=0;i<5;i++){const z=14+Math.random()*12;spark(STAR,'tw',{left:x+(Math.random()*160-80)+'px',top:y+(Math.random()*160-80)+'px',width:z+'px',height:z+'px',fill:'#fff8c4',animationDelay:(.2+Math.random()*.4)+'s'})}
+ play('pang')}
+function fireworks(k){const W=innerWidth,H=innerHeight;for(let i=0;i<k;i++){later(i*220,()=>{const x=W*(.12+Math.random()*.76),y=H*(.14+Math.random()*.38);
+ el('rk',{left:x+'px',top:y+'px',background:pick(COLS)});later(430,()=>firework(x,y))})}}
+function popText(t,sub){fx.querySelectorAll('.pt').forEach(x=>x.remove());el('pt',{},esc(t)+(sub?`<small>${esc(sub)}</small>`:''))}
 function confetti(){for(let i=0;i<70;i++){const z=8+Math.random()*12;spark(Math.random()<.5?STAR:'<rect x="4" y="2" width="16" height="20" rx="3"/>','cf',{left:Math.random()*100+'%',top:'0',width:z+'px',height:z+'px',fill:pick(COLS),animationDelay:(Math.random()*1.2)+'s','--t':(2+Math.random()*1.8)+'s','--dx':(Math.random()*120-60)+'px','--r':(Math.random()*720)+'deg'})}}
 
 function head(){const w=document.getElementById('who'),s=document.getElementById('snd');w.hidden=!name;w.textContent=name?name+' 님':'';w.title='이름 바꾸기';s.textContent=soundOn?'소리 켬':'소리 끔';s.setAttribute('aria-pressed',soundOn)}
@@ -303,12 +332,12 @@ function vStudy(){const set=SETS(S.l)[S.s],i=S.i||0,it=set[i];
  app.innerHTML=`<button class="back" data-act="level" data-l="${S.l}">← ${S.l} 세트 목록</button>
 <div class="card"><div class="meta"><span>${S.l} · ${S.s+1}세트 공부</span><span class="dots">${set.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span><span>${i+1} / ${set.length}</span></div>
 <h2 class="word">${it.k}</h2>
-<div class="hz">${it.h.map((c,j)=>`<div><b>${c}</b><span>${it.e[j]||''}</span></div>`).join('')}</div>
+<div class="hz" style="--n:${it.h.length};--m:${it.h.length<=4?it.h.length:3}">${it.h.map((c,j)=>`<div><b>${c}</b><span>${it.e[j]||''}</span></div>`).join('')}</div>
 <div class="box mean"><h3>뜻</h3><p>${it.m}</p></div>
 <div class="box orig"><h3>유래</h3><p>${it.o}</p></div>
 <div class="row end"><button class="btn g" data-act="prev" ${i?'':'disabled'}>◀ 이전</button>${i<set.length-1?`<button class="btn" data-act="next">다음 ▶</button>`:`<button class="btn y" data-act="setquiz">확인 퀴즈 풀기</button>`}</div></div>`}
 
-function startQuiz(items,pool,mode,title){Q={title,mode,i:0,score:0,res:[],items:shuffle(items).map(it=>({it,ch:shuffle([it,...shuffle(pool.filter(x=>x!==it)).slice(0,3)])}))};go('quiz')}
+function startQuiz(items,pool,mode,title){Q={title,mode,i:0,score:0,streak:0,res:[],items:shuffle(items).map(it=>({it,ch:shuffle([it,...shuffle(pool.filter(x=>x!==it)).slice(0,3)])}))};go('quiz')}
 
 function vQuiz(){const q=Q.items[Q.i];
  app.innerHTML=`<button class="back" data-act="quit">← 그만하기</button>
@@ -320,9 +349,9 @@ function vQuiz(){const q=Q.items[Q.i];
 function answer(btn){const q=Q.items[Q.i];if(Q.res.length>Q.i)return;const c=q.ch[+btn.dataset.j],ok=c===q.it;Q.res.push(ok);
  const bs=app.querySelectorAll('.ch button');bs.forEach((b,j)=>{b.disabled=true;if(q.ch[j]===q.it)b.classList.add('right')});
  const fb=document.getElementById('fb');
- if(ok){Q.score++;btn.classList.add('right');play('ok');celebrate(btn);if(Q.mode.t==='wrong'){U.wrong=U.wrong.filter(k=>k!==q.it.k);saveU()}
+ if(ok){Q.score++;Q.streak++;btn.classList.add('right','bounce');play('ok');el('flash',{});celebrate(btn);fireworks(3+Math.min(Q.streak,5));popText(pick(['정답!','딩동댕!','최고예요!','완벽해요!','멋져요!']),Q.streak>=2?Q.streak+'연속 정답!':'');if(Q.mode.t==='wrong'){U.wrong=U.wrong.filter(k=>k!==q.it.k);saveU()}
   fb.className='fb show ok';fb.innerHTML=`<strong>${pick(PRAISE)}</strong><p>${q.it.k}(${q.it.h.join('')}) — ${q.it.o}</p>`}
- else{btn.classList.add('wrong');play('no');if(!U.wrong.includes(q.it.k)){U.wrong.push(q.it.k);saveU()}
+ else{Q.streak=0;btn.classList.add('wrong');play('no');app.querySelector('.card').classList.add('shake');if(!U.wrong.includes(q.it.k)){U.wrong.push(q.it.k);saveU()}
   fb.className='fb show no';fb.innerHTML=`<strong>${pick(CHEER)}</strong><p>정답은 <b>${q.it.k}(${q.it.h.join('')})</b>이에요. ${q.it.o}</p>`}
  const last=Q.i===Q.items.length-1;fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn${last?' y':''}" data-act="qnext">${last?'결과 보기':'다음 문제 ▶'}</button></div>`);
  fb.querySelector('button').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
@@ -338,7 +367,7 @@ function vResult(){const n=Q.items.length,sc=Q.score,r=sc/n,d=new Date();
 ${r===1?'<div class="stamp">참 잘했어요</div>':''}<div class="big">${sc}<small> / ${n}</small></div><h2>${msg[0]}</h2><p class="lead" style="margin-bottom:6px">${msg[1]}</p>
 ${miss.length?`<div class="list">${miss.map(it=>`<div class="item"><div class="hd"><b>${it.k}</b><i>${it.h.join('')}</i></div><p>${it.m}</p></div>`).join('')}</div>`:''}
 <div class="row" style="justify-content:center;margin-top:20px">${next}<button class="btn y" data-act="retry">다시 풀기</button>${miss.length?`<button class="btn g" data-act="note">오답노트 보기</button>`:''}<button class="btn g" data-act="home">처음으로</button></div></div>`;
- if(r===1){play('win');confetti()}}
+ if(r===1){play('win');confetti();fireworks(10);popText('만점!','고사성어 달인')}else if(r>=.75){fireworks(4)}}
 
 function vWrong(){const list=U.wrong.map(k=>IDX[k]);
  app.innerHTML=`<button class="back" data-act="home">← 처음으로</button><h1>${esc(name)} 님의 오답노트</h1><p class="lead">퀴즈에서 틀린 고사성어가 모여요. 오답 퀴즈에서 맞히거나 '외웠어요'를 누르면 빠져요.</p>
