@@ -326,8 +326,8 @@ function popText(t,sub){fx.querySelectorAll('.pt').forEach(x=>x.remove());el('pt
 function confetti(){if(calm())return;for(let i=0;i<70;i++){const z=8+Math.random()*12;spark(Math.random()<.5?STAR:'<rect x="4" y="2" width="16" height="20" rx="3"/>','cf',{left:Math.random()*100+'%',top:'0',width:z+'px',height:z+'px',fill:pick(COLS),animationDelay:(Math.random()*1.2)+'s','--t':(2+Math.random()*1.8)+'s','--dx':(Math.random()*120-60)+'px','--r':(Math.random()*720)+'deg'})}}
 
 function head(){const w=document.getElementById('who'),s=document.getElementById('snd');w.hidden=!name;w.textContent=name?name+' 님':'';w.title='이름 바꾸기';s.textContent=soundOn?'소리 켬':'소리 끔';s.setAttribute('aria-pressed',soundOn)}
-function go(screen,args={}){TM.splice(0).forEach(clearTimeout);fx.innerHTML='';S={screen,...args};render();window.scrollTo(0,0)}
-function render(){head();if(!name&&S.screen!=='name'){S={screen:'name'}}({name:vName,home:vHome,level:vLevel,study:vStudy,quiz:vQuiz,result:vResult,wrong:vWrong})[S.screen]()}
+function go(screen,args={}){S={screen,...args};render();window.scrollTo(0,0)}
+function render(){TM.splice(0).forEach(clearTimeout);fx.innerHTML='';head();if(!name&&S.screen!=='name'){S={screen:'name'}}({name:vName,home:vHome,level:vLevel,study:vStudy,quiz:vQuiz,result:vResult,wrong:vWrong})[S.screen]()}
 
 function vName(){app.innerHTML=`<div class="card namecard"><svg viewBox="0 0 54 54" width="72" height="72" aria-hidden="true">${ICON['초급'].replace(/<\/?svg[^>]*>/g,'')}</svg>
 <h1>반가워요!</h1><p class="lead">이름을 적으면 점수와 오답노트가 이름별로 저장돼요.</p>
