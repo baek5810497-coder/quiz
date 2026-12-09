@@ -150,6 +150,84 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
 @media(prefers-reduced-motion:reduce){.p,.h,.cf{animation:fade 1.2s forwards}@keyframes fade{0%{opacity:1}100%{opacity:0}}.lv,.ch button{transition:none}}
 @media(max-width:400px){.top .in{flex-wrap:nowrap;gap:6px}.brand{font-size:17px;white-space:nowrap;gap:6px}.brand i{width:26px;height:26px;line-height:26px;font-size:15px}.chip{padding:6px 10px;font-size:14px;white-space:nowrap}}
 @media(max-width:600px){.hz{grid-template-columns:repeat(var(--m),minmax(0,1fr))}.hz span{font-size:15px;padding:3px 5px}.grid{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.ch button{min-height:62px;flex-direction:row;gap:10px}}
+
+/* ── 한 화면 레이아웃: 스크롤 없이 화면 높이에 맞춤 ── */
+html,body{height:100%}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;padding:8px max(4vw,14px)}
+.chip{min-height:38px;padding:6px 12px}
+main{flex:1;min-height:0;width:100%;max-width:760px;margin:0 auto;padding:10px max(3.5vw,12px) 12px;display:flex;flex-direction:column}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.4vh,12px);position:relative}
+.nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
+.nav .back{min-height:40px;padding:4px 0;font-weight:700}
+.nav .meta{margin:0;font-size:15px}
+.body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:clamp(6px,1.4vh,12px)}
+.foot{flex:none;display:flex;gap:10px;align-items:center}
+.foot .btn{flex:1}
+.btn{min-height:clamp(44px,6.5vh,52px);padding:8px 16px;font-size:clamp(17px,2.6vh,20px)}
+h1{font-size:clamp(22px,4vh,36px)}
+.card{padding:clamp(12px,2.2vh,24px) clamp(14px,4vw,26px);border-radius:22px}
+/* 처음 화면 */
+.hero{margin:0;padding:clamp(10px,2vh,20px) 4px clamp(4px,1vh,10px);background:none;color:var(--ink);border-radius:0}
+.hero .lead{color:var(--sub);margin:4px 0 0;font-size:clamp(14px,2.1vh,17px);line-height:1.45}
+.hero b{color:var(--mintd)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(8px,1.4vh,14px);flex:1;min-height:0;grid-template-rows:1fr 1fr minmax(0,.7fr)}
+.lv{padding:clamp(8px,1.6vh,16px) 12px;gap:10px;border-radius:18px;flex-direction:column;justify-content:center;text-align:center}
+.lv svg{width:clamp(34px,6.5vh,54px);height:clamp(34px,6.5vh,54px)}
+.lv h2{font-size:clamp(20px,3.2vh,28px)}
+.lv small{font-size:clamp(12px,1.8vh,15px);line-height:1.35}
+.lv.final{flex-direction:row;text-align:left;justify-content:flex-start}
+.lv.note{grid-column:auto;background:var(--coral2)}
+.ver{margin:0;font-size:12px;text-align:center;flex:none}
+/* 세트 목록 */
+.sets{margin:0;flex:1;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(6px,1.2vh,12px)}
+.set{padding:clamp(6px,1.2vh,12px) 12px;display:flex;flex-direction:column;justify-content:center;border-radius:16px}
+.set strong{font-size:clamp(17px,2.6vh,20px)}
+.set span{font-size:clamp(12px,1.75vh,14px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lvq{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lvq h3{font-size:clamp(18px,2.8vh,21px)}
+.lvq .q{margin:0;font-size:14px}
+/* 공부 카드 */
+.study{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.3vh,12px)}
+.word{margin:0;font-size:clamp(26px,4.6vh,40px)}
+.hz{margin:0;gap:clamp(4px,1.5vw,8px)}
+.hz div{padding:clamp(4px,1vh,10px) 3px;border-radius:14px}
+.hz b{font-size:clamp(26px,min(11vw,6.8vh),58px)}
+.hz span{font-size:clamp(12px,1.9vh,16px);margin-top:clamp(2px,.6vh,6px);padding:2px 5px}
+.box{margin:0;padding:clamp(8px,1.4vh,14px) 14px;border-radius:16px}
+.box h3{font-size:clamp(15px,2.2vh,18px);margin-bottom:2px}
+.box p{font-size:clamp(14px,2.25vh,18px);line-height:1.5}
+.orig{flex:0 1 auto;min-height:0;overflow:auto}
+.study{justify-content:center}
+.foot .btn{white-space:nowrap;padding:8px 12px}
+.set span{word-break:keep-all}
+/* 퀴즈 */
+.qm{margin:0;padding:clamp(10px,1.8vh,18px) 16px;font-size:clamp(17px,2.8vh,24px);border-radius:16px}
+.qa{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.qa.ok{background:var(--mint2)}.qa.no{background:var(--coral2)}
+.qa strong{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(19px,3vh,24px);display:block;line-height:1.3}
+.qa p{margin:4px 0 0;font-size:clamp(14px,2.1vh,17px);font-weight:500;line-height:1.5}
+.q{margin:0;font-size:clamp(14px,2vh,16px)}
+.ch{flex:none;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(6px,1.2vh,12px)}
+.ch button{min-height:clamp(54px,9vh,80px)!important;padding:6px;flex-direction:column!important;gap:0!important;border-radius:16px}
+.ch b{font-size:clamp(18px,2.9vh,25px)}
+.ch small{font-size:clamp(12px,1.8vh,16px)}
+.hide{visibility:hidden}
+/* 결과 */
+.score{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1vh,10px);overflow:auto}
+.score .big{margin:0;font-size:clamp(48px,10vh,84px)}
+.score h2{font-size:clamp(22px,3.4vh,28px)}
+.score .lead{margin:0;font-size:clamp(14px,2.1vh,17px)}
+.stamp{margin:0;font-size:clamp(17px,2.6vh,22px)}
+.miss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.miss span{background:var(--coral2);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.foot.wrap{flex-wrap:wrap}.foot.wrap .btn{flex:1 1 40%}
+/* 이름 */
+.namecard{margin:auto;width:100%}
+.namecard input{margin:12px 0 10px}
+@media(max-width:600px){.hz{grid-template-columns:repeat(var(--m),minmax(0,1fr))}}
+@media(max-height:600px){.word{font-size:22px}.hz b{font-size:clamp(22px,min(9vw,5.6vh),36px)}.hz span{font-size:12px;margin-top:1px}.box{padding:6px 12px}.box h3{font-size:14px;display:inline;margin-right:6px}.box p{display:inline;font-size:13.5px;line-height:1.45}.study{gap:6px}.nav{min-height:34px}.nav .back{min-height:34px}}
+@media(max-height:620px){.lv small.d,.set span{display:none}.hero .lead{display:none}}
 </style>
 </head>
 <body>
@@ -159,7 +237,6 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
   <button class="chip" id="snd" data-act="sound" aria-pressed="true">소리 켬</button>
 </div></header>
 <main id="app"><p>불러오는 중…</p></main>
-<p class="ver">고사성어 산책 · 버전 1.7</p>
 <div id="fx" aria-hidden="true"></div>
 <script>
 {
@@ -332,69 +409,72 @@ function go(screen,args={}){S={screen,...args};render();window.scrollTo(0,0)}
 function clearFx(){GEN++;TM.splice(0).forEach(clearTimeout);const n=fx.cloneNode(false);fx.replaceWith(n);fx=n}
 function render(){clearFx();head();if(!name&&S.screen!=='name'){S={screen:'name'}}({name:vName,home:vHome,level:vLevel,study:vStudy,quiz:vQuiz,result:vResult,wrong:vWrong})[S.screen]()}
 
-function vName(){app.innerHTML=`<div class="card namecard"><svg viewBox="0 0 54 54" width="72" height="72" aria-hidden="true">${ICON['초급'].replace(/<\/?svg[^>]*>/g,'')}</svg>
-<h1>반가워요!</h1><p class="lead">이름을 적으면 점수와 오답노트가 이름별로 저장돼요.</p>
-<form id="nf"><label for="nm" class="q">이름</label><input id="nm" maxlength="12" autocomplete="off" placeholder="예: 김민지" value="${esc(name)}"><div class="err" id="ne"></div><button class="btn" type="submit">공부 시작하기</button></form></div>`;
- const f=document.getElementById('nf'),i=document.getElementById('nm');i.focus();
- f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){document.getElementById('ne').textContent='이름을 입력해 주세요.';return}name=v;store.set('gosa:name',v);loadU();play('tap');go('home')})}
+function vName(){app.innerHTML=`<div class="scr"><div class="card namecard" style="text-align:center"><svg viewBox="0 0 54 54" width="64" height="64" aria-hidden="true">${ICON['초급'].replace(/<\/?svg[^>]*>/g,'')}</svg>
+<h1>반가워요!</h1><p class="lead" style="margin:6px 0 0">이름을 적으면 점수와 오답노트가 이름별로 저장돼요.</p>
+<form id="nf"><input id="nm" maxlength="12" autocomplete="off" aria-label="이름" placeholder="이름을 입력하세요" value="${esc(name)}"><div class="err" id="ne"></div><button class="btn" type="submit" style="width:100%">공부 시작하기</button></form></div></div>`;
+ const f=document.getElementById('nf'),i=document.getElementById('nm');
+ f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){document.getElementById('ne').textContent='이름을 입력해 주세요.';return}name=v;store.set('gosa:name',v);loadU();i.blur();play('tap');go('home')})}
 
 function vHome(){const wc=U.wrong.length;
- app.innerHTML=`<section class="hero"><h1>${esc(name)} 님, 오늘도 <b>한 걸음</b>씩!</h1><p class="lead">고사성어 100개를 5개씩 카드로 공부하고 퀴즈로 확인해요.</p></section>
-<div class="grid">${LV.map(l=>`<button class="lv" data-act="level" data-l="${l}">${ICON[l]}<span><h2>${l}</h2><small>${LVINFO[l][0]} · ${BY[l].length}개 · ${SETS(l).length}세트</small><small>${LVINFO[l][1]}</small></span></button>`).join('')}
-<button class="lv" data-act="note">${ICON.note}<span><h2>오답노트 ${wc?`<span class="badge">${wc}</span>`:''}</h2><small>틀린 고사성어만 모아 다시 공부해요</small></span></button>
-<button class="lv final" data-act="final">${ICON.final}<span><h2>최종 테스트</h2><small>100개 전체에서 무작위 8문제 · 실력을 확인해 보세요!</small></span></button></div>`}
+ app.innerHTML=`<div class="scr"><section class="hero"><h1>${esc(name)} 님, 오늘도 <b>한 걸음</b>씩!</h1><p class="lead">고사성어 100개를 5개씩 카드로 공부하고 퀴즈로 확인해요.</p></section>
+<div class="grid">${LV.map(l=>`<button class="lv" data-act="level" data-l="${l}">${ICON[l]}<span><h2>${l}</h2><small>${LVINFO[l][0]} · ${BY[l].length}개</small></span></button>`).join('')}
+<button class="lv note" data-act="note">${ICON.note}<span><h2>오답노트</h2><small>${wc?`<span class="badge" style="margin:0">${wc}개</span>`:'틀린 문제 모음'}</small></span></button>
+<button class="lv final" data-act="final">${ICON.final}<span><h2>최종 테스트</h2><small>100개 중 무작위 8문제</small></span></button></div>
+<p class="ver">고사성어 산책 · 버전 2.0</p></div>`}
 
 function vLevel(){const l=S.l,sets=SETS(l);
- app.innerHTML=`<button class="back" data-act="home">← 처음으로</button><h1>${l} <small style="font-size:.5em;color:var(--sub)">${LVINFO[l][0]}</small></h1><p class="lead">세트를 골라 5개씩 공부하고, 바로 확인 퀴즈(5문제)를 풀어요.</p>
-<div class="sets">${sets.map((s,i)=>{const b=U.best[l+'-'+i];return `<button class="set" data-act="study" data-l="${l}" data-s="${i}"><strong>${i+1}세트 ${b!=null?`<em>최고 ${b}/5</em>`:''}</strong><span>${s.map(x=>x.k).join(' · ')}</span></button>`}).join('')}</div>
-<div class="card row" style="justify-content:space-between"><div><h3>${l} 퀴즈</h3><p class="q" style="margin:0">${l} ${BY[l].length}개 중 무작위 8문제${U.best[l+'-quiz']!=null?` · 최고 ${U.best[l+'-quiz']}/8`:''}</p></div><button class="btn y" data-act="lvquiz" data-l="${l}">8문제 풀기</button></div>`}
+ app.innerHTML=`<div class="scr"><div class="nav"><button class="back" data-act="home">← 처음으로</button><span class="meta">${l} · ${LVINFO[l][0]}</span></div>
+<div class="sets">${sets.map((s,i)=>{const b=U.best[l+'-'+i];return `<button class="set" data-act="study" data-l="${l}" data-s="${i}"><strong>${i+1}세트 ${b!=null?`<em>${b}/5</em>`:''}</strong><span>${s.map(x=>x.k).join(' · ')}</span></button>`}).join('')}</div>
+<div class="card lvq"><div><h3>${l} 퀴즈</h3><p class="q">무작위 8문제${U.best[l+'-quiz']!=null?` · 최고 ${U.best[l+'-quiz']}/8`:''}</p></div><button class="btn y" style="flex:none" data-act="lvquiz" data-l="${l}">풀기</button></div></div>`}
+
+function cardHTML(it){return `<h2 class="word">${it.k}</h2>
+<div class="hz" style="--n:${it.h.length};--m:${it.h.length<=5?it.h.length:3}">${it.h.map((c,j)=>`<div><b>${c}</b><span>${it.e[j]||''}</span></div>`).join('')}</div>
+<div class="box mean"><h3>뜻</h3><p>${it.m}</p></div>
+<div class="box orig"><h3>유래</h3><p>${it.o}</p></div>`}
 
 function vStudy(){const set=SETS(S.l)[S.s],i=S.i||0,it=set[i];
- app.innerHTML=`<button class="back" data-act="level" data-l="${S.l}">← ${S.l} 세트 목록</button>
-<div class="card"><div class="meta"><span>${S.l} · ${S.s+1}세트 공부</span><span class="dots">${set.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span><span>${i+1} / ${set.length}</span></div>
-<h2 class="word">${it.k}</h2>
-<div class="hz" style="--n:${it.h.length};--m:${it.h.length<=4?it.h.length:3}">${it.h.map((c,j)=>`<div><b>${c}</b><span>${it.e[j]||''}</span></div>`).join('')}</div>
-<div class="box mean"><h3>뜻</h3><p>${it.m}</p></div>
-<div class="box orig"><h3>유래</h3><p>${it.o}</p></div>
-<div class="row end"><button class="btn g" data-act="prev" ${i?'':'disabled'}>◀ 이전</button>${i<set.length-1?`<button class="btn" data-act="next">다음 ▶</button>`:`<button class="btn y" data-act="setquiz">확인 퀴즈 풀기</button>`}</div></div>`}
+ app.innerHTML=`<div class="scr"><div class="nav"><button class="back" data-act="level" data-l="${S.l}">← ${S.l} 세트</button><span class="meta"><span class="dots">${set.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span>&nbsp; ${S.s+1}세트 ${i+1}/${set.length}</span></div>
+<div class="card study">${cardHTML(it)}</div>
+<div class="foot"><button class="btn g" data-act="prev" ${i?'':'disabled'}>◀ 이전</button>${i<set.length-1?`<button class="btn" data-act="next">다음 ▶</button>`:`<button class="btn y" data-act="setquiz">확인 퀴즈 풀기</button>`}</div></div>`}
 
 function startQuiz(items,pool,mode,title){Q={title,mode,i:0,score:0,streak:0,res:[],items:shuffle(items).map(it=>({it,ch:shuffle([it,...shuffle(pool.filter(x=>x!==it)).slice(0,3)])}))};go('quiz')}
 
-function vQuiz(){const q=Q.items[Q.i];
- app.innerHTML=`<button class="back" data-act="quit">← 그만하기</button>
-<div class="card"><div class="meta"><span>${Q.title}</span><span class="dots">${Q.items.map((_,j)=>`<i class="${j<Q.res.length?(Q.res[j]?'ok':'no'):''}"></i>`).join('')}</span><span>${Q.i+1} / ${Q.items.length}</span></div>
-<p class="q">다음 뜻에 알맞은 고사성어를 고르세요.</p><p class="qm">${q.it.m}</p>
+function vQuiz(){const q=Q.items[Q.i],last=Q.i===Q.items.length-1;
+ app.innerHTML=`<div class="scr"><div class="nav"><button class="back" data-act="quit">← 그만하기</button><span class="meta"><span class="dots">${Q.items.map((_,j)=>`<i class="${j<Q.res.length?(Q.res[j]?'ok':'no'):''}"></i>`).join('')}</span>&nbsp; ${Q.i+1}/${Q.items.length}</span></div>
+<p class="q">${Q.title} · 뜻에 알맞은 고사성어를 고르세요.</p>
+<div class="qm qa" id="qa" role="status">${q.it.m}</div>
 <div class="ch">${q.ch.map((c,j)=>`<button data-act="ans" data-j="${j}"><b>${c.k}</b><small>${c.h.join('')}</small></button>`).join('')}</div>
-<div class="fb" id="fb" role="status"></div></div>`}
+<div class="foot"><button class="btn${last?' y':''} hide" id="qn" data-act="qnext" disabled>${last?'결과 보기':'다음 문제 ▶'}</button></div></div>`}
 
 function answer(btn){const q=Q.items[Q.i];if(Q.res.length>Q.i)return;const c=q.ch[+btn.dataset.j],ok=c===q.it;Q.res.push(ok);
  const bs=app.querySelectorAll('.ch button');bs.forEach((b,j)=>{b.disabled=true;if(q.ch[j]===q.it)b.classList.add('right')});
- const fb=document.getElementById('fb');
+ const qa=document.getElementById('qa'),nm=`${q.it.k}(${q.it.h.join('')})`;
  if(ok){Q.score++;Q.streak++;btn.classList.add('right','bounce');play('ok');el('flash',{});celebrate(btn);fireworks(3+Math.min(Q.streak,5));popText(pick(['정답!','딩동댕!','최고예요!','완벽해요!','멋져요!']),Q.streak>=2?Q.streak+'연속 정답!':'');if(Q.mode.t==='wrong'){U.wrong=U.wrong.filter(k=>k!==q.it.k);saveU()}
-  fb.className='fb show ok';fb.innerHTML=`<strong>${pick(PRAISE)}</strong><p>${q.it.k}(${q.it.h.join('')}) — ${q.it.o}</p>`}
- else{Q.streak=0;btn.classList.add('wrong');play('no');app.querySelector('.card').classList.add('shake');if(!U.wrong.includes(q.it.k)){U.wrong.push(q.it.k);saveU()}
-  fb.className='fb show no';fb.innerHTML=`<strong>${pick(CHEER)}</strong><p>정답은 <b>${q.it.k}(${q.it.h.join('')})</b>이에요. ${q.it.o}</p>`}
- const last=Q.i===Q.items.length-1;fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn${last?' y':''}" data-act="qnext">${last?'결과 보기':'다음 문제 ▶'}</button></div>`);
- fb.querySelector('button').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  qa.className='qm qa ok';qa.innerHTML=`<strong>${pick(PRAISE)}</strong><p><b>${nm}</b> — ${q.it.o}</p>`}
+ else{Q.streak=0;btn.classList.add('wrong');play('no');app.querySelector('.scr').classList.add('shake');if(!U.wrong.includes(q.it.k)){U.wrong.push(q.it.k);saveU()}
+  qa.className='qm qa no';qa.innerHTML=`<strong>${pick(CHEER)}</strong><p>정답은 <b>${nm}</b>이에요. ${q.it.o}</p>`}
+ const n=document.getElementById('qn');n.disabled=false;n.classList.remove('hide');n.focus({preventScroll:true})}
 
 function finish(){const m=Q.mode,n=Q.items.length;const key=m.t==='set'?m.l+'-'+m.s:m.t==='level'?m.l+'-quiz':m.t==='final'?'final':null;
  if(key){U.best[key]=Math.max(U.best[key]??0,Q.score);saveU()}go('result')}
 
 function vResult(){const n=Q.items.length,sc=Q.score,r=sc/n,d=new Date();
- const msg=r===1?['만점이에요!',`${esc(name)} 님은 진정한 고사성어 달인!`]:r>=.75?['아주 잘했어요!','조금만 더 하면 만점이에요. 틀린 것만 다시 볼까요?']:r>=.5?['좋아요, 절반 넘게 맞혔어요!','오답노트로 복습하면 실력이 일취월장할 거예요.']:['다시 도전해 봐요!','카드를 한 번 더 보고 풀면 금방 늘어요. 칠전팔기!'];
+ const msg=r===1?['만점이에요!',`${esc(name)} 님은 진정한 고사성어 달인!`]:r>=.75?['아주 잘했어요!','조금만 더 하면 만점이에요!']:r>=.5?['좋아요, 절반 넘게 맞혔어요!','오답노트로 복습하면 실력이 쑥쑥!']:['다시 도전해 봐요!','카드를 한 번 더 보면 금방 늘어요. 칠전팔기!'];
  const miss=Q.items.filter((_,j)=>!Q.res[j]).map(x=>x.it);const m=Q.mode;
- const next=m.t==='set'&&m.s<SETS(m.l).length-1?`<button class="btn" data-act="study" data-l="${m.l}" data-s="${m.s+1}">다음 세트 공부 ▶</button>`:'';
- app.innerHTML=`<div class="card score"><p class="q">${Q.title} 결과 · ${esc(name)} · ${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</p>
-${r===1?'<div class="stamp">참 잘했어요</div>':''}<div class="big">${sc}<small> / ${n}</small></div><h2>${msg[0]}</h2><p class="lead" style="margin-bottom:6px">${msg[1]}</p>
-${miss.length?`<div class="list">${miss.map(it=>`<div class="item"><div class="hd"><b>${it.k}</b><i>${it.h.join('')}</i></div><p>${it.m}</p></div>`).join('')}</div>`:''}
-<div class="row" style="justify-content:center;margin-top:20px">${next}<button class="btn y" data-act="retry">다시 풀기</button>${miss.length?`<button class="btn g" data-act="note">오답노트 보기</button>`:''}<button class="btn g" data-act="home">처음으로</button></div></div>`;
+ const next=m.t==='set'&&m.s<SETS(m.l).length-1?`<button class="btn" data-act="study" data-l="${m.l}" data-s="${m.s+1}">다음 세트 ▶</button>`:'';
+ app.innerHTML=`<div class="scr"><div class="card score"><p class="q">${Q.title} · ${esc(name)} · ${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</p>
+${r===1?'<div class="stamp">참 잘했어요</div>':''}<div class="big">${sc}<small> / ${n}</small></div><h2>${msg[0]}</h2><p class="lead">${msg[1]}</p>
+${miss.length?`<p class="q">틀린 고사성어 (오답노트에 담았어요)</p><div class="miss">${miss.map(it=>`<span>${it.k}</span>`).join('')}</div>`:''}</div>
+<div class="foot wrap">${next}<button class="btn y" data-act="retry">다시 풀기</button>${miss.length?`<button class="btn g" data-act="note">오답노트</button>`:''}<button class="btn g" data-act="home">처음으로</button></div></div>`;
  if(r===1){play('win');confetti();fireworks(10);popText('만점!','고사성어 달인')}else if(r>=.75){fireworks(4)}}
 
 function vWrong(){const list=U.wrong.map(k=>IDX[k]);
- app.innerHTML=`<button class="back" data-act="home">← 처음으로</button><h1>${esc(name)} 님의 오답노트</h1><p class="lead">퀴즈에서 틀린 고사성어가 모여요. 오답 퀴즈에서 맞히거나 '외웠어요'를 누르면 빠져요.</p>
-${list.length?`<div class="row" style="margin-bottom:6px"><button class="btn" data-act="wquiz">오답 퀴즈 풀기 (${Math.min(8,list.length)}문제)</button></div>
-<div class="list">${list.map(it=>`<div class="item"><div class="hd"><b>${it.k}</b><i>${it.h.join('')}</i><button class="mini" data-act="del" data-k="${it.k}">외웠어요 ✓</button></div><p class="q" style="margin:2px 0">${it.h.map((c,j)=>c+' '+it.e[j]).join(' · ')}</p><p>${it.m}</p><p class="o">유래: ${it.o}</p></div>`).join('')}</div>`
-:`<div class="card empty"><h2>오답노트가 비어 있어요</h2><p>틀린 문제가 없거나 모두 외웠어요. 멋져요!</p><button class="btn" data-act="home">공부하러 가기</button></div>`}`}
+ if(!list.length){app.innerHTML=`<div class="scr"><div class="nav"><button class="back" data-act="home">← 처음으로</button><span class="meta">오답노트</span></div>
+<div class="card score"><h2>오답노트가 비어 있어요</h2><p class="lead">틀린 문제가 없거나 모두 외웠어요. 멋져요!</p></div><div class="foot"><button class="btn" data-act="home">공부하러 가기</button></div></div>`;return}
+ const i=Math.min(S.i||0,list.length-1);S.i=i;const it=list[i];
+ app.innerHTML=`<div class="scr"><div class="nav"><button class="back" data-act="home">← 처음으로</button><span class="meta">${esc(name)} 님 오답노트 ${i+1}/${list.length}</span></div>
+<div class="card study">${cardHTML(it)}</div>
+<div class="foot"><button class="btn g" style="flex:none" data-act="wprev" ${i?'':'disabled'} aria-label="이전">◀</button><button class="btn g" data-act="del" data-k="${it.k}">외웠어요 ✓</button><button class="btn g" style="flex:none" data-act="wnext" ${i<list.length-1?'':'disabled'} aria-label="다음">▶</button><button class="btn" data-act="wquiz">오답 퀴즈</button></div></div>`}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,d=b.dataset;
  if(a!=='ans'&&a!=='sound')play('tap');
@@ -403,7 +483,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'rename':go('name');break;
  case 'sound':soundOn=!soundOn;store.set('gosa:sound',soundOn);head();play('tap');break;
  case 'level':go('level',{l:d.l});break;
- case 'note':go('wrong');break;
+ case 'note':go('wrong',{i:0});break;
+ case 'wprev':S.i--;render();break;
+ case 'wnext':S.i++;render();break;
  case 'study':go('study',{l:d.l,s:+d.s,i:0});break;
  case 'prev':S.i--;render();break;
  case 'next':S.i++;render();break;
@@ -413,7 +495,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'wquiz':startQuiz(shuffle(U.wrong.map(k=>IDX[k])).slice(0,8),ALL,{t:'wrong'},'오답 퀴즈');break;
  case 'ans':answer(b);break;
  case 'qnext':if(Q.i<Q.items.length-1){Q.i++;render();window.scrollTo(0,0)}else finish();break;
- case 'quit':go(Q.mode.t==='set'||Q.mode.t==='level'?'level':Q.mode.t==='wrong'?'wrong':'home',{l:Q.mode.l});break;
+ case 'quit':go(Q.mode.t==='set'||Q.mode.t==='level'?'level':Q.mode.t==='wrong'?'wrong':'home',{l:Q.mode.l,i:0});break;
  case 'retry':{const m=Q.mode;if(m.t==='set')startQuiz(SETS(m.l)[m.s],BY[m.l],m,Q.title);else if(m.t==='level')startQuiz(shuffle(BY[m.l]).slice(0,8),BY[m.l],m,Q.title);else if(m.t==='final')startQuiz(shuffle(ALL).slice(0,8),ALL,m,Q.title);else if(U.wrong.length)startQuiz(shuffle(U.wrong.map(k=>IDX[k])).slice(0,8),ALL,m,Q.title);else go('wrong');break}
  case 'del':U.wrong=U.wrong.filter(k=>k!==d.k);saveU();render();break;
  }});
