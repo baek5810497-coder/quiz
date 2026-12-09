@@ -115,6 +115,7 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
 .item p{margin:4px 0 0}
 .item .o{color:var(--sub);font-size:16px}
 .mini{background:var(--mint2);color:var(--mintd);border:0;border-radius:99px;padding:6px 14px;min-height:36px;font-size:14px;margin-left:auto}
+.ver{text-align:center;color:var(--sub);font-size:13px;margin:0 0 24px}
 .empty{text-align:center;padding:40px 10px;color:var(--sub)}
 .namecard{max-width:440px;margin:20px auto;text-align:center}
 .namecard input{width:100%;font-size:20px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);margin:18px 0 14px;text-align:center}
@@ -158,6 +159,7 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
   <button class="chip" id="snd" data-act="sound" aria-pressed="true">소리 켬</button>
 </div></header>
 <main id="app"><p>불러오는 중…</p></main>
+<p class="ver">고사성어 산책 · 버전 1.7</p>
 <div id="fx" aria-hidden="true"></div>
 <script>
 {
@@ -280,7 +282,7 @@ note:'<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="26" fill="#fff"/><rect
 const PRAISE=['정답이에요! 고사성어 박사가 되어 가고 있어요!','완벽해요! 청출어람이 따로 없네요!','대단해요! 실력이 일취월장하고 있어요!','딩동댕! 정확하게 알고 있군요!','멋져요! 이 기세로 쭉 가 봐요!','훌륭해요! 금상첨화 같은 실력이에요!','최고예요! 군계일학이 바로 여기 있었네요!'];
 const CHEER=['괜찮아요! 칠전팔기 정신으로 다시 도전!','아깝다! 한 번 더 보면 꼭 기억날 거예요.','틀려도 괜찮아요. 지금 알았으니 이제 내 것이에요!','실수는 배움의 시작이에요. 힘내요!','고진감래! 조금만 더 하면 실력이 쑥쑥 늘어요.','오답노트에 담아 두었어요. 다시 보면 금방 외워져요!'];
 
-const app=document.getElementById('app'), fx=document.getElementById('fx');
+const app=document.getElementById('app');let fx=document.getElementById('fx'),GEN=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -313,7 +315,7 @@ function celebrate(el){if(calm())return;
  else{for(let i=0;i<16;i++){const z=20+Math.random()*26;
   spark(HEART,'h',{left:(5+Math.random()*90)+'%',top:'92%',width:z+'px',height:z+'px',fill:pick(['#ff7a6b','#ff9ec4','#ff5c8a','#ffe14d']),animationDelay:(Math.random()*.5)+'s','--dx':(Math.random()*80-40)+'px','--r':(Math.random()*40-20)+'deg'})}}}
 function el(cls,style,html){const d=document.createElement('div');d.className=cls;Object.assign(d.style,style);if(html)d.innerHTML=html;d.addEventListener('animationend',()=>d.remove());fx.appendChild(d);kill(d);return d}
-const TM=[];const later=(ms,f)=>TM.push(setTimeout(f,ms));
+const TM=[];const later=(ms,f)=>{const g=GEN;TM.push(setTimeout(()=>{if(g===GEN)f()},ms))};
 function firework(x,y){const c=pick(COLS),c2=pick(COLS),n=30;
  el('ring',{left:x+'px',top:y+'px','--c':c});
  for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.2,d=70+Math.random()*90,z=5+Math.random()*6;
@@ -327,7 +329,8 @@ function confetti(){if(calm())return;for(let i=0;i<70;i++){const z=8+Math.random
 
 function head(){const w=document.getElementById('who'),s=document.getElementById('snd');w.hidden=!name;w.textContent=name?name+' 님':'';w.title='이름 바꾸기';s.textContent=soundOn?'소리 켬':'소리 끔';s.setAttribute('aria-pressed',soundOn)}
 function go(screen,args={}){S={screen,...args};render();window.scrollTo(0,0)}
-function render(){TM.splice(0).forEach(clearTimeout);fx.innerHTML='';head();if(!name&&S.screen!=='name'){S={screen:'name'}}({name:vName,home:vHome,level:vLevel,study:vStudy,quiz:vQuiz,result:vResult,wrong:vWrong})[S.screen]()}
+function clearFx(){GEN++;TM.splice(0).forEach(clearTimeout);const n=fx.cloneNode(false);fx.replaceWith(n);fx=n}
+function render(){clearFx();head();if(!name&&S.screen!=='name'){S={screen:'name'}}({name:vName,home:vHome,level:vLevel,study:vStudy,quiz:vQuiz,result:vResult,wrong:vWrong})[S.screen]()}
 
 function vName(){app.innerHTML=`<div class="card namecard"><svg viewBox="0 0 54 54" width="72" height="72" aria-hidden="true">${ICON['초급'].replace(/<\/?svg[^>]*>/g,'')}</svg>
 <h1>반가워요!</h1><p class="lead">이름을 적으면 점수와 오답노트가 이름별로 저장돼요.</p>
