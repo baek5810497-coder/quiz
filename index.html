@@ -122,19 +122,19 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
 .err{color:var(--coral);min-height:1.5em;margin:-6px 0 8px;font-size:15px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 #fx svg{position:absolute;display:block}
-.p{animation:pop 1s cubic-bezier(.2,.7,.3,1) forwards}
+.p{animation:pop 1s cubic-bezier(.2,.7,.3,1) both}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}75%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
-.h{animation:rise 1.7s ease-out forwards}
+.h{animation:rise 1.7s ease-out both}
 @keyframes rise{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-75vh) scale(1.15) rotate(var(--r));opacity:0}}
-.cf{animation:fall var(--t) linear forwards}
+.cf{animation:fall var(--t) linear both}
 @keyframes fall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--r))}}
-.fw{position:absolute;border-radius:50%;animation:fw var(--t) cubic-bezier(.15,.75,.35,1) forwards}
+.fw{position:absolute;border-radius:50%;animation:fw var(--t) cubic-bezier(.15,.75,.35,1) both}
 @keyframes fw{0%{transform:translate(-50%,-50%) scale(1);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 40px)) scale(.3);opacity:0}}
-.ring{position:absolute;border-radius:50%;border:3px solid var(--c);width:20px;height:20px;animation:ring .6s ease-out forwards}
+.ring{position:absolute;border-radius:50%;border:3px solid var(--c);width:20px;height:20px;animation:ring .6s ease-out both}
 @keyframes ring{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(-50%,-50%) scale(7);opacity:0}}
-.rk{position:absolute;width:4px;height:18px;border-radius:4px;animation:rk .45s ease-in forwards}
+.rk{position:absolute;width:4px;height:18px;border-radius:4px;animation:rk .45s ease-in both}
 @keyframes rk{0%{transform:translateY(55vh);opacity:.2}100%{transform:translateY(0);opacity:1}}
-.tw{position:absolute;animation:tw 1.2s ease-out forwards}
+.tw{position:absolute;animation:tw 1.2s ease-out both}
 @keyframes tw{0%{transform:translate(-50%,-50%) scale(0) rotate(0)}40%{transform:translate(-50%,-50%) scale(1.3) rotate(90deg)}100%{transform:translate(-50%,-50%) scale(0) rotate(200deg)}}
 .pt{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:400 clamp(44px,12vw,76px)/1 Jua,sans-serif;color:#ffe14d;-webkit-text-stroke:3px #178a72;paint-order:stroke fill;text-shadow:0 6px 0 rgba(23,90,75,.35);white-space:nowrap;text-align:center;animation:pt 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
 .pt small{display:block;font-size:.45em;color:#fff;-webkit-text-stroke:2px #ff7a6b;margin-top:6px}
@@ -147,6 +147,7 @@ h1{font-size:clamp(30px,6vw,42px)}h2{font-size:28px}h3{font-size:21px}
 @media(prefers-reduced-motion:reduce){.fw,.ring,.rk,.tw,.pt,.bounce,.shake{animation:fade 1.2s forwards}}
 @keyframes fade{0%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.p,.h,.cf{animation:fade 1.2s forwards}@keyframes fade{0%{opacity:1}100%{opacity:0}}.lv,.ch button{transition:none}}
+@media(max-width:400px){.top .in{flex-wrap:nowrap;gap:6px}.brand{font-size:17px;white-space:nowrap;gap:6px}.brand i{width:26px;height:26px;line-height:26px;font-size:15px}.chip{padding:6px 10px;font-size:14px;white-space:nowrap}}
 @media(max-width:600px){.hz{grid-template-columns:repeat(var(--m),minmax(0,1fr))}.hz span{font-size:15px;padding:3px 5px}.grid{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.ch button{min-height:62px;flex-direction:row;gap:10px}}
 </style>
 </head>
@@ -301,14 +302,17 @@ function play(kind){if(!soundOn)return;try{ac=ac||new (window.AudioContext||wind
 const STAR='<path d="M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6l-6.6 3.9 1.7-7.4-5.6-5 7.4-.7z"/>';
 const HEART='<path d="M12 21.5S3.5 16.4 1.7 10.8C.6 7.2 3 3.5 6.7 3.5c2.3 0 3.8 1.3 5.3 3.1 1.5-1.8 3-3.1 5.3-3.1 3.7 0 6.1 3.7 5 7.3C20.5 16.4 12 21.5 12 21.5z"/>';
 const COLS=['#ffe14d','#2bb99a','#ff7a6b','#ff9ec4','#7fd8ff','#ffc23d'];
-function spark(html,cls,style){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.innerHTML=html;s.setAttribute('class',cls);Object.assign(s.style,style);s.addEventListener('animationend',()=>s.remove());fx.appendChild(s)}
-function celebrate(el){
+const LIFE={p:1,h:1.7,tw:1.2,ring:.6,rk:.45,pt:1.3,flash:.6,fw:1.3,cf:3.8};
+function kill(n){const c=String(n.getAttribute('class')).split(' ')[0],t=parseFloat(n.style.getPropertyValue('--t'))||LIFE[c]||1.5,d=parseFloat(n.style.animationDelay)||0;setTimeout(()=>n.remove(),(t+d)*1000+150)}
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function spark(html,cls,style){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.innerHTML=html;s.setAttribute('class',cls);Object.assign(s.style,style);s.addEventListener('animationend',()=>s.remove());fx.appendChild(s);kill(s)}
+function celebrate(el){if(calm())return;
  if(Math.random()<.5){const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
   for(let i=0;i<18;i++){const a=Math.PI*2*i/18+Math.random()*.3,d=90+Math.random()*110,z=14+Math.random()*20;
    spark(STAR,'p',{left:x+'px',top:y+'px',width:z+'px',height:z+'px',fill:pick(COLS),'--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px','--r':(Math.random()*360-180)+'deg'})}}
  else{for(let i=0;i<16;i++){const z=20+Math.random()*26;
   spark(HEART,'h',{left:(5+Math.random()*90)+'%',top:'92%',width:z+'px',height:z+'px',fill:pick(['#ff7a6b','#ff9ec4','#ff5c8a','#ffe14d']),animationDelay:(Math.random()*.5)+'s','--dx':(Math.random()*80-40)+'px','--r':(Math.random()*40-20)+'deg'})}}}
-function el(cls,style,html){const d=document.createElement('div');d.className=cls;Object.assign(d.style,style);if(html)d.innerHTML=html;d.addEventListener('animationend',()=>d.remove());fx.appendChild(d);return d}
+function el(cls,style,html){const d=document.createElement('div');d.className=cls;Object.assign(d.style,style);if(html)d.innerHTML=html;d.addEventListener('animationend',()=>d.remove());fx.appendChild(d);kill(d);return d}
 const TM=[];const later=(ms,f)=>TM.push(setTimeout(f,ms));
 function firework(x,y){const c=pick(COLS),c2=pick(COLS),n=30;
  el('ring',{left:x+'px',top:y+'px','--c':c});
@@ -316,10 +320,10 @@ function firework(x,y){const c=pick(COLS),c2=pick(COLS),n=30;
   el('fw',{left:x+'px',top:y+'px',width:z+'px',height:z+'px',background:i%2?c:c2,boxShadow:`0 0 8px ${c}`,'--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px','--t':(.8+Math.random()*.5)+'s'})}
  for(let i=0;i<5;i++){const z=14+Math.random()*12;spark(STAR,'tw',{left:x+(Math.random()*160-80)+'px',top:y+(Math.random()*160-80)+'px',width:z+'px',height:z+'px',fill:'#fff8c4',animationDelay:(.2+Math.random()*.4)+'s'})}
  play('pang')}
-function fireworks(k){const W=innerWidth,H=innerHeight;for(let i=0;i<k;i++){later(i*220,()=>{const x=W*(.12+Math.random()*.76),y=H*(.14+Math.random()*.38);
+function fireworks(k){if(calm())return;const W=innerWidth,H=innerHeight;for(let i=0;i<k;i++){later(i*220,()=>{const x=W*(.12+Math.random()*.76),y=H*(.14+Math.random()*.38);
  el('rk',{left:x+'px',top:y+'px',background:pick(COLS)});later(430,()=>firework(x,y))})}}
 function popText(t,sub){fx.querySelectorAll('.pt').forEach(x=>x.remove());el('pt',{},esc(t)+(sub?`<small>${esc(sub)}</small>`:''))}
-function confetti(){for(let i=0;i<70;i++){const z=8+Math.random()*12;spark(Math.random()<.5?STAR:'<rect x="4" y="2" width="16" height="20" rx="3"/>','cf',{left:Math.random()*100+'%',top:'0',width:z+'px',height:z+'px',fill:pick(COLS),animationDelay:(Math.random()*1.2)+'s','--t':(2+Math.random()*1.8)+'s','--dx':(Math.random()*120-60)+'px','--r':(Math.random()*720)+'deg'})}}
+function confetti(){if(calm())return;for(let i=0;i<70;i++){const z=8+Math.random()*12;spark(Math.random()<.5?STAR:'<rect x="4" y="2" width="16" height="20" rx="3"/>','cf',{left:Math.random()*100+'%',top:'0',width:z+'px',height:z+'px',fill:pick(COLS),animationDelay:(Math.random()*1.2)+'s','--t':(2+Math.random()*1.8)+'s','--dx':(Math.random()*120-60)+'px','--r':(Math.random()*720)+'deg'})}}
 
 function head(){const w=document.getElementById('who'),s=document.getElementById('snd');w.hidden=!name;w.textContent=name?name+' 님':'';w.title='이름 바꾸기';s.textContent=soundOn?'소리 켬':'소리 끔';s.setAttribute('aria-pressed',soundOn)}
 function go(screen,args={}){TM.splice(0).forEach(clearTimeout);fx.innerHTML='';S={screen,...args};render();window.scrollTo(0,0)}
